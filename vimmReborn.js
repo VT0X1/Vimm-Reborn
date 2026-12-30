@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vimm's Lair Reborn — Dark Crimson Theme
 // @namespace    https://github.com/VT0X1/Vimm-Reborn
-// @version      1.3.0
+// @version      1.0.1
 // @description  A modern dark remake of Vimm's Lair with a centered game info board, aligned box/manual artwork, ordered lower media gallery, compact layouts, crimson styling, integrated card footers, ambient backdrop, and copyable hashes.
 // @author       VTX
 // @license      MIT
