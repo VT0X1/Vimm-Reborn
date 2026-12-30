@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Vimm's Lair Reborn — Dark Crimson Theme
 // @namespace    https://github.com/VT0X1/Vimm-Reborn
-// @version      1.0.0
-// @description  A modern dark remake of Vimm's Lair keeping its classic crimson identity with balanced colors, compact layouts, universal CSS banners/badges, integrated card footers, ambient backdrop, and non-overlapping copyable hashes.
+// @version      1.3.0
+// @description  A modern dark remake of Vimm's Lair with a centered game info board, aligned box/manual artwork, ordered lower media gallery, compact layouts, crimson styling, integrated card footers, ambient backdrop, and copyable hashes.
 // @author       VTX
 // @license      MIT
 // @match        *://vimm.net/*
@@ -16,7 +16,7 @@
   // ----- User configuration -----
   const ENABLE_THEME = true;
   const REPLACE_BANNER_IMAGES = true;
-  const AUTO_EXPAND_HASHES = false; // Set true to show MD5/SHA-1 expanded by default
+  const AUTO_EXPAND_HASHES = true; // Set false to hide MD5/SHA-1 expanded by default
   const HIDE_ALPHA_MENU = "game"; // "game" (game pages), "vault" (all /vault/*), "all", or "none"
   const STYLE_ELEMENT_ID = "vimms-reborn-css";
 
@@ -650,6 +650,17 @@ nav#navbar .dropdown-content a:hover {
     border-color: var(--p-ember) !important;
 }
 
+.innerMenu div[style*="flex:1 0 75px"]:last-child form {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+}
+
+.innerMenu div[style*="flex:1 0 75px"]:last-child form input[type="search"] {
+    right: 44px !important;
+    margin-right: 0 !important;
+}
+
 #vaultMenu {
     background: transparent !important;
     border: none !important;
@@ -1057,87 +1068,216 @@ main table.rounded td[style*="width:0px"] {
     white-space: nowrap !important;
 }
 
-/* ---------- Game details layout: [Box | Details | Manual] + centered Title screen below ---------- */
+/* ---------- Game details layout: centered info board + aligned side artwork + lower media ---------- */
 .vl-game-layout {
-    display: flex !important;
-    justify-content: center !important;
-    align-items: flex-start !important;
-    flex-wrap: wrap !important;
-    gap: 24px !important;
-    width: 100% !important;
-}
-
-.vl-game-box-col {
-    order: 1 !important;
-    display: flex !important;
-    flex-direction: column !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(330px, 360px) minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    gap: 22px 24px !important;
     align-items: center !important;
-    flex: 0 0 250px !important;
-    max-width: 260px !important;
+    justify-items: stretch !important;
+    width: min(100%, 1180px) !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
 }
 
 .vl-game-details-col {
-    order: 2 !important;
-    flex: 1 1 460px !important;
-    max-width: 580px !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: center !important;
+    width: 100% !important;
     min-width: 0 !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
 }
 
-.vl-game-layout:not(:has(.vl-game-manual-col)) .vl-game-details-col {
-    max-width: 680px !important;
+/* This wrapper only groups the side tiles in the DOM; its children participate
+   directly in the three-column parent grid. */
+.vl-game-media-col {
+    display: contents !important;
 }
 
-.vl-game-details-col > table.rounded.cellpadding1 {
-    width: 100% !important;
-    max-width: none !important;
+.vl-tile-box,
+.vl-tile-manual {
+    grid-row: 1 !important;
+    align-self: center !important;
+    justify-self: center !important;
+    width: min(100%, 245px) !important;
+    min-width: 0 !important;
+    min-height: 330px !important;
 }
 
-.vl-game-manual-col {
-    order: 3 !important;
+.vl-tile-box {
+    grid-column: 1 !important;
+}
+
+.vl-tile-manual {
+    grid-column: 3 !important;
+}
+
+.vl-media-tile {
     display: flex !important;
     flex-direction: column !important;
-    align-items: center !important;
-    flex: 0 0 240px !important;
-    max-width: 240px !important;
-}
-
-.vl-game-manual-col .centered {
-    margin-top: 0 !important;
-    max-width: 240px !important;
-}
-
-.vl-game-screen-row {
-    order: 4 !important;
-    flex: 0 0 100% !important;
-    width: 100% !important;
-    display: flex !important;
-    justify-content: center !important;
-    margin-top: 4px !important;
-    padding-top: 18px !important;
-    border-top: 1px solid var(--border-soft) !important;
-}
-
-.vl-game-screen-row > form {
-    margin: 0 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
     gap: 8px !important;
+    min-width: 0 !important;
+    min-height: 245px !important;
+    width: 100% !important;
+    padding: 12px !important;
+    box-sizing: border-box !important;
+    background: linear-gradient(160deg, rgba(26, 17, 29, 0.96), rgba(12, 10, 19, 0.96)) !important;
+    border: 1px solid var(--border-col) !important;
+    border-radius: var(--radius) !important;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.20) !important;
+    overflow: hidden !important;
+}
+
+.vl-media-tile-body {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex: 1 1 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    min-height: 190px !important;
+    overflow: hidden !important;
+}
+
+.vl-media-tile img {
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+    max-width: 100% !important;
+    max-height: 285px !important;
+    object-fit: contain !important;
+    border-radius: 5px !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24) !important;
+}
+
+.vl-media-tile table[border="1"] {
+    display: table !important;
+    width: auto !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    border: none !important;
+    border-radius: 7px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    overflow: hidden !important;
+}
+
+.vl-media-tile table[border="1"] td {
+    padding: 0 !important;
+}
+
+.vl-tile-box img,
+.vl-tile-manual img { max-height: 300px !important; }
+.vl-tile-disc img,
+.vl-tile-cartridge img,
+.vl-tile-artwork img { max-height: 235px !important; }
+
+/* Lower media order is controlled by the script: cartridge first, then the
+   title-screen/main-menu viewer, followed by any extra scans. */
+.vl-game-bottom-media {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    width: min(100%, 850px) !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+
+.vl-game-bottom-media > .vl-media-tile {
+    min-height: 255px !important;
+}
+
+.vl-tile-screen {
+    min-height: 0 !important;
+    width: 100% !important;
+    padding: 14px !important;
+}
+
+.vl-tile-screen .vl-media-tile-body {
+    min-height: 0 !important;
+    width: 100% !important;
+}
+
+.vl-tile-screen form {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 10px !important;
+    width: 100% !important;
+    margin: 0 !important;
     text-align: center !important;
+    font-size: 0.8em !important;
+    font-weight: 600 !important;
+    color: var(--text-label) !important;
+}
+
+.vl-tile-screen table[border="1"],
+.vl-tile-screen table[border="1"] tbody,
+.vl-tile-screen table[border="1"] tr,
+.vl-tile-screen table[border="1"] td {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.vl-tile-screen table[border="1"] {
+    border: 1px solid var(--border-soft) !important;
+    background: #08060e !important;
+    border-radius: 8px !important;
+    margin: 0 auto !important;
+}
+
+.vl-tile-screen #screenShot {
+    display: block !important;
+    width: 100% !important;
+    max-width: 760px !important;
+    height: auto !important;
+    aspect-ratio: 16 / 9 !important;
+    max-height: 430px !important;
+    margin: 0 auto !important;
+    background-color: #08060e !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+}
+
+.vl-tile-screen input[name="prevScreenButton"],
+.vl-tile-screen input[name="nextScreenButton"] {
+    padding: 4px 11px !important;
+    font-size: 0.95em !important;
+    line-height: 1.2 !important;
 }
 
 .vl-media-label {
-    margin-top: 6px !important;
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding-top: 6px !important;
     text-align: center !important;
     color: var(--text-label) !important;
-    font-size: 0.78em !important;
-    font-weight: 650 !important;
+    font-size: 0.72em !important;
+    font-weight: 700 !important;
     text-transform: uppercase !important;
-    letter-spacing: 0.08em !important;
+    letter-spacing: 0.1em !important;
+    line-height: 1.2 !important;
 }
 
 .vl-game-layout table.rounded.cellpadding1 td {
-    padding: 6px 12px !important;
+    padding: 7px 14px !important;
 }
 
 /* ---------- IMDb/Metacritic-style colored rating pills ---------- */
@@ -1637,19 +1777,19 @@ img.flag {
         flex: 0 0 calc((100% - 17px) / 2) !important;
     }
 
+    .vl-game-layout {
+        grid-template-columns: minmax(0, 1fr) minmax(310px, 360px) minmax(0, 1fr) !important;
+        gap: 16px !important;
+    }
+
     .vl-game-details-col {
-        order: 1 !important;
-        flex: 0 0 100% !important;
-        max-width: 100% !important;
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+        max-width: 360px !important;
     }
 
-    .vl-game-box-col {
-        order: 2 !important;
-    }
-
-    .vl-game-manual-col {
-        order: 3 !important;
-    }
+    .vl-tile-box { grid-column: 1 !important; }
+    .vl-tile-manual { grid-column: 3 !important; }
 }
 
 @media (max-width: 640px) {
@@ -1663,6 +1803,48 @@ img.flag {
     .vl-regrid > .vl-regrid-item,
     .vl-regrid.vl-regrid-2 > .vl-regrid-item {
         flex: 0 0 100% !important;
+    }
+
+    .vl-game-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto auto auto !important;
+        gap: 14px !important;
+    }
+
+    .vl-game-details-col {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+        max-width: 440px !important;
+    }
+
+    .vl-tile-box,
+    .vl-tile-manual {
+        grid-column: 1 !important;
+        width: min(100%, 300px) !important;
+        min-height: 220px !important;
+    }
+
+    .vl-tile-box { grid-row: 2 !important; }
+    .vl-tile-manual { grid-row: 3 !important; }
+
+    .vl-game-bottom-media {
+        grid-column: 1 !important;
+        grid-row: 4 !important;
+        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
+        width: 100% !important;
+    }
+
+    .vl-media-tile {
+        min-height: 205px !important;
+        padding: 9px !important;
+    }
+
+    .vl-media-tile-body {
+        min-height: 165px !important;
+    }
+
+    .vl-media-tile img {
+        max-height: 230px !important;
     }
 }
 
@@ -2428,16 +2610,16 @@ img.flag {
       return;
     }
 
-    const col1 = detailsTable.parentElement;
-    const layoutRow = col1 ? col1.parentElement : null;
+    const detailsCol = detailsTable.parentElement;
+    const layoutRow = detailsCol ? detailsCol.parentElement : null;
     if (!layoutRow || layoutRow.classList.contains("vl-game-layout")) {
       return;
     }
 
     layoutRow.classList.add("vl-game-layout");
-    col1.classList.add("vl-game-details-col");
+    detailsCol.classList.add("vl-game-details-col");
 
-    // Tag Download & Play Online buttons cleanly (no ad-like styling) + mute file size
+    // Keep the original download and play controls, but give them consistent styling.
     const dlBtn = detailsTable.querySelector(
       '#dl-form button, #dl-form input[type="submit"]',
     );
@@ -2454,6 +2636,7 @@ img.flag {
           btn.classList.add("vl-btn-play");
         }
       });
+
     const dlRow = detailsTable.querySelector("#dl-row");
     if (dlRow) {
       Array.from(dlRow.cells || []).forEach(function (cell) {
@@ -2465,45 +2648,281 @@ img.flag {
       });
     }
 
-    const col2 = col1.nextElementSibling;
-    let screenForm = null;
+    // Vimm distributes game artwork among sibling columns. Collect all those
+    // elements first, then rebuild them into deliberate top and bottom rows.
+    const sourceCols = Array.from(layoutRow.children).filter(function (child) {
+      return (
+        child !== detailsCol &&
+        !child.classList.contains("vl-game-media-col") &&
+        !child.classList.contains("vl-game-bottom-media")
+      );
+    });
 
-    if (col2) {
-      col2.classList.add("vl-game-box-col");
+    const screen = layoutRow.querySelector("#screenShot");
+    const screenForm = screen
+      ? screen.closest("form") || screen.closest("table") || screen
+      : null;
+    const mediaTiles = [];
+    const usedBlocks = new Set();
+    const mediaLabelPattern =
+      /^(?:box|cover|front cover|back cover|disc|disk|cd|dvd|cartridge|cart|manual|screenshots?|title screen|main menu|gameplay|artwork|label)$/i;
 
-      const screenTd = col2.querySelector("#screenShot");
-      screenForm = screenTd ? screenTd.closest("form") : null;
-
-      const boxLabel = col2.lastElementChild;
-      if (boxLabel && boxLabel.textContent.trim().toLowerCase() === "box") {
-        boxLabel.classList.add("vl-media-label");
-      }
+    function readNodeLabel(node) {
+      if (!node || node.nodeType !== 1) return "";
+      if (
+        node.querySelector("img, form, input, button, select, textarea, iframe")
+      )
+        return "";
+      const text = String(node.textContent || "")
+        .replace(/[\s\u00a0]+/g, " ")
+        .trim();
+      return text.length <= 36 ? text : "";
     }
 
-    const manualLink = col1.querySelector('a[href*="/manual/"]');
-    if (manualLink) {
-      const manualBox = manualLink.closest("div.centered");
-      if (manualBox) {
-        const manualCol = document.createElement("div");
-        manualCol.className = "vl-game-manual-col";
-        const manualLabel = manualBox.nextElementSibling;
-        manualCol.appendChild(manualBox);
-        if (
-          manualLabel &&
-          manualLabel.textContent.trim().toLowerCase() === "manual"
-        ) {
-          manualLabel.classList.add("vl-media-label");
-          manualCol.appendChild(manualLabel);
+    function adjacentLabel(block) {
+      const parent = block && block.parentElement;
+      if (!parent) return "";
+      for (const sibling of [
+        block.nextElementSibling,
+        block.previousElementSibling,
+      ]) {
+        const label = readNodeLabel(sibling);
+        if (label && mediaLabelPattern.test(label)) return label;
+      }
+      return "";
+    }
+
+    function inferAssetType(img, label, fallbackIndex) {
+      const src = String(
+        (img && (img.currentSrc || img.getAttribute("src"))) || "",
+      ).toLowerCase();
+      const alt = String(
+        (img && (img.getAttribute("alt") || img.getAttribute("title"))) || "",
+      ).toLowerCase();
+      const hint = `${label || ""} ${alt} ${src}`.toLowerCase();
+      if (/manual/.test(hint)) return "manual";
+      if (/screen|screenshot|title.?screen|main.?menu/.test(hint))
+        return "screen";
+      if (/disc|disk|\bdvd\b|\bcd\b|label/.test(hint)) return "disc";
+      if (/cartridge|\bcart\b/.test(hint)) return "cartridge";
+      if (/box|cover|front.?art|back.?art/.test(hint) || fallbackIndex === 0)
+        return "box";
+      return "artwork";
+    }
+
+    function inferAssetLabel(img, type, fallbackIndex) {
+      const src = String(
+        (img && (img.currentSrc || img.getAttribute("src"))) || "",
+      );
+      const typeParam = /[?&](?:type|kind)=([^&#]+)/i.exec(src);
+      let fromParam = "";
+      if (typeParam) {
+        try {
+          fromParam = decodeURIComponent(typeParam[1].replace(/\+/g, " "));
+        } catch (_) {
+          fromParam = typeParam[1];
         }
-        layoutRow.appendChild(manualCol);
+      }
+      const alt = String(
+        (img && (img.getAttribute("alt") || img.getAttribute("title"))) || "",
+      ).trim();
+      const supplied = fromParam || alt;
+      if (supplied && supplied.length <= 36 && !/^image$/i.test(supplied)) {
+        return supplied.replace(/[_-]+/g, " ");
+      }
+      const labels = {
+        box: "Box",
+        manual: "Manual",
+        disc: "Disc",
+        cartridge: "Cartridge",
+        screen: "Main menu",
+        artwork:
+          fallbackIndex === 0
+            ? "Artwork"
+            : `Additional artwork ${fallbackIndex + 1}`,
+      };
+      return labels[type] || "Artwork";
+    }
+
+    function makeMediaTile(content, label, type) {
+      const tile = document.createElement("section");
+      tile.className = `vl-media-tile vl-tile-${type || "artwork"}`;
+      const body = document.createElement("div");
+      body.className = "vl-media-tile-body";
+      if (content) body.appendChild(content);
+      tile.appendChild(body);
+      if (label) {
+        const caption = document.createElement("div");
+        caption.className = "vl-media-label";
+        caption.textContent = label;
+        tile.appendChild(caption);
+      }
+      return tile;
+    }
+
+    function mediaBlockForImage(img) {
+      const anchor = img.closest("a");
+      return (
+        img.closest('table[border="1"]') ||
+        img.closest("figure") ||
+        img.closest(".centered") ||
+        (anchor &&
+        anchor.parentElement &&
+        anchor.parentElement.tagName === "DIV"
+          ? anchor.parentElement
+          : anchor) ||
+        img
+      );
+    }
+
+    const assetImages = sourceCols
+      .flatMap(function (sourceCol) {
+        return Array.from(sourceCol.querySelectorAll("img"));
+      })
+      .filter(function (img) {
+        if (
+          img.classList.contains("flag") ||
+          img.closest("form, #screenShot, nav, header, footer")
+        ) {
+          return false;
+        }
+        const src = String(img.getAttribute("src") || "");
+        if (/\/flags?\//i.test(src)) return false;
+        const knownAsset =
+          /[?&](?:type|kind)=(?:box|cover|disc|disk|cd|dvd|cart|cartridge|manual|label)|\/(?:boxes|covers|discs|cds|cartridges|manuals)\//i.test(
+            src,
+          );
+        const width = Math.max(
+          Number(img.getAttribute("width") || 0),
+          Number(img.naturalWidth || 0),
+          Number(img.clientWidth || 0),
+        );
+        const height = Math.max(
+          Number(img.getAttribute("height") || 0),
+          Number(img.naturalHeight || 0),
+          Number(img.clientHeight || 0),
+        );
+        const anchor = img.closest("a");
+        const hasMediaWrapper = Boolean(
+          img.closest('table[border="1"], figure, .centered') ||
+          (anchor &&
+            anchor.parentElement &&
+            anchor.parentElement.tagName === "DIV"),
+        );
+        return knownAsset || hasMediaWrapper || (width >= 72 && height >= 72);
+      });
+
+    assetImages.forEach(function (img, index) {
+      const block = mediaBlockForImage(img);
+      if (
+        !block ||
+        block === layoutRow ||
+        block === detailsCol ||
+        usedBlocks.has(block)
+      )
+        return;
+      usedBlocks.add(block);
+      const label = adjacentLabel(block);
+      const type = inferAssetType(img, label, index);
+      const tile = makeMediaTile(
+        block,
+        label || inferAssetLabel(img, type, index),
+        type,
+      );
+      mediaTiles.push({ tile: tile, type: type, index: index });
+    });
+
+    // Some games place a scanned manual inside the information column. Move
+    // only the image wrapper, never the actual download/details table.
+    const manualLink = detailsCol.querySelector('a[href*="/manual/"]');
+    const manualImage = manualLink && manualLink.querySelector("img");
+    if (manualImage) {
+      const manualBlock = mediaBlockForImage(manualImage);
+      if (
+        manualBlock &&
+        manualBlock !== detailsTable &&
+        !manualBlock.contains(detailsTable) &&
+        !usedBlocks.has(manualBlock)
+      ) {
+        usedBlocks.add(manualBlock);
+        mediaTiles.push({
+          tile: makeMediaTile(manualBlock, "Manual", "manual"),
+          type: "manual",
+          index: mediaTiles.length,
+        });
       }
     }
 
+    // Only one box image and one manual occupy the left/right positions.
+    // Any duplicate or other media remains in the lower strip.
+    const topTiles = [];
+    const lowerTiles = [];
+    let hasBox = false;
+    let hasManual = false;
+    mediaTiles.forEach(function (item) {
+      if (item.type === "box" && !hasBox) {
+        hasBox = true;
+        topTiles.push(item);
+      } else if (item.type === "manual" && !hasManual) {
+        hasManual = true;
+        topTiles.push(item);
+      } else {
+        lowerTiles.push(item);
+      }
+    });
+
+    // Preserve the requested lower ordering: cartridge first, main-menu
+    // screenshot second, then discs and any additional artwork.
+    let screenTile = null;
     if (screenForm) {
-      const screenRow = document.createElement("div");
-      screenRow.className = "vl-game-screen-row";
-      screenRow.appendChild(screenForm);
-      layoutRow.appendChild(screenRow);
+      screenTile = makeMediaTile(screenForm, "Main menu", "screen");
+    }
+    lowerTiles.sort(function (a, b) {
+      const priority = function (type) {
+        if (type === "cartridge") return 0;
+        if (type === "screen") return 1;
+        return 2;
+      };
+      return priority(a.type) - priority(b.type) || a.index - b.index;
+    });
+
+    // Move all collected source blocks before removing their old columns.
+    const mediaCol = document.createElement("div");
+    mediaCol.className = "vl-game-media-col";
+    topTiles.forEach(function (item) {
+      mediaCol.appendChild(item.tile);
+    });
+    sourceCols.forEach(function (sourceCol) {
+      if (sourceCol.parentElement === layoutRow) sourceCol.remove();
+    });
+    if (topTiles.length) {
+      layoutRow.appendChild(mediaCol);
+    }
+
+    if (screenTile) {
+      lowerTiles.push({
+        tile: screenTile,
+        type: "screen",
+        index: Number.MAX_SAFE_INTEGER,
+      });
+    }
+    if (lowerTiles.length) {
+      // Place the screenshot directly after the cartridge, ahead of optional
+      // additional scans, even on pages with several asset types.
+      lowerTiles.sort(function (a, b) {
+        const priority = function (type) {
+          if (type === "cartridge") return 0;
+          if (type === "screen") return 1;
+          return 2;
+        };
+        return priority(a.type) - priority(b.type) || a.index - b.index;
+      });
+      const bottomMedia = document.createElement("div");
+      bottomMedia.className = "vl-game-bottom-media";
+      lowerTiles.forEach(function (item) {
+        bottomMedia.appendChild(item.tile);
+      });
+      layoutRow.appendChild(bottomMedia);
     }
   }
 
