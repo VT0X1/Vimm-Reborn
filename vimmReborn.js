@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Vimm's Lair Reborn — Dark Crimson Theme
 // @namespace    https://github.com/VT0X1/Vimm-Reborn
-// @version      1.1.0
+// @version      1.1.1
 // @description  A modern dark remake of Vimm's Lair with a balanced 2-column game layout, tiered info/ratings/download cards, dynamic format extension sync, labeled region flags, copyable serials/hashes, crimson styling, and ambient backdrop.
 // @author       VTX
 // @license      MIT
@@ -241,7 +241,9 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 main h2 {
-    margin: 0 0 14px 0 !important;
+    margin: 0 auto 14px auto !important;
+    width: auto !important;
+    max-width: 100% !important;
 }
 
 h2#reviews {
@@ -1071,63 +1073,63 @@ main table.rounded td[style*="width:0px"] {
     white-space: nowrap !important;
 }
 
-/* ---------- Game details layout: balanced 2-column media + tiered info/ratings/download ---------- */
+/* ---------- Game details layout: centered text cards, title screen, media gallery ---------- */
 .vl-game-layout {
     display: grid !important;
-    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr) !important;
-    grid-template-rows: auto auto !important;
-    gap: 20px 24px !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-template-rows: auto auto auto !important;
+    gap: 18px !important;
     align-items: start !important;
-    justify-items: stretch !important;
-    width: min(100%, 1020px) !important;
-    max-width: 1020px !important;
+    justify-items: center !important;
+    width: min(100%, 1040px) !important;
+    max-width: 1040px !important;
     margin: 4px auto 0 !important;
     box-sizing: border-box !important;
 }
 
-.vl-game-layout.vl-no-media {
-    grid-template-columns: minmax(0, 680px) !important;
-    justify-content: center !important;
-}
-
-.vl-game-media-col {
+.vl-game-details-col {
     grid-column: 1 !important;
     grid-row: 1 !important;
     display: flex !important;
     flex-direction: column !important;
     align-items: stretch !important;
     gap: 14px !important;
-    width: 100% !important;
+    width: min(100%, 760px) !important;
     min-width: 0 !important;
-    align-self: start !important;
-    box-sizing: border-box !important;
-}
-
-.vl-media-subgrid {
-    display: grid !important;
-    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-    gap: 12px !important;
-    width: 100% !important;
-    align-items: stretch !important;
-}
-
-.vl-game-details-col {
-    grid-column: 2 !important;
-    grid-row: 1 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 14px !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    max-width: none !important;
-    margin: 0 !important;
+    max-width: 760px !important;
+    margin: 0 auto !important;
     align-self: start !important;
     box-sizing: border-box !important;
 }
 
 .vl-game-layout.vl-no-media .vl-game-details-col {
     grid-column: 1 !important;
+}
+
+/* Media gallery sits below the title-screen viewer, centered, in order:
+   Box Art -> Manual -> Cartridge/CD -> additional artwork. */
+.vl-game-media-col {
+    grid-column: 1 !important;
+    grid-row: 3 !important;
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: stretch !important;
+    justify-content: center !important;
+    gap: 14px !important;
+    width: 100% !important;
+    max-width: 1040px !important;
+    min-width: 0 !important;
+    margin: 0 auto !important;
+    align-self: start !important;
+    box-sizing: border-box !important;
+}
+
+.vl-game-media-col > .vl-media-tile {
+    flex: 0 1 220px !important;
+    width: 220px !important;
+    max-width: 100% !important;
+    min-height: 0 !important;
 }
 
 .vl-media-tile {
@@ -1164,32 +1166,20 @@ main table.rounded td[style*="width:0px"] {
     width: auto !important;
     height: auto !important;
     max-width: 100% !important;
-    max-height: 280px !important;
+    max-height: 235px !important;
     object-fit: contain !important;
     border-radius: 6px !important;
     box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28) !important;
 }
 
-.vl-tile-primary img {
-    max-height: 295px !important;
-}
-
-.vl-tile-secondary img {
-    max-height: 185px !important;
+.vl-game-media-col .vl-tile-box img {
+    max-height: 270px !important;
 }
 
 .vl-tile-disc img,
 .vl-tile-cartridge img {
     box-shadow: none !important;
     filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) !important;
-}
-
-.vl-media-subgrid .vl-media-tile {
-    padding: 10px !important;
-}
-
-.vl-media-subgrid .vl-media-tile img {
-    max-height: 145px !important;
 }
 
 .vl-media-tile table[border="1"] {
@@ -1717,16 +1707,17 @@ main table.rounded td[style*="width:0px"] {
     display: none !important;
 }
 
-/* Lower media viewer (Main Menu / Screenshots) */
+/* Title screen viewer, centered directly below the text cards */
 .vl-game-bottom-media {
-    grid-column: 1 / -1 !important;
+    grid-column: 1 !important;
     grid-row: 2 !important;
     display: grid !important;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
     align-items: stretch !important;
     justify-content: center !important;
     gap: 14px !important;
-    width: 100% !important;
+    width: min(100%, 760px) !important;
+    max-width: 760px !important;
     min-width: 0 !important;
     margin: 0 auto !important;
     box-sizing: border-box !important;
@@ -1836,6 +1827,12 @@ main table.rounded td[style*="width:0px"] {
     overflow: hidden !important;
     box-sizing: border-box !important;
     max-width: 100% !important;
+}
+
+.vl-table-card.centered,
+main > .vl-table-card {
+    margin-left: auto !important;
+    margin-right: auto !important;
 }
 
 .vl-table-card > table.rounded {
@@ -1982,8 +1979,15 @@ main table.rounded td[style*="text-align:right"] {
     text-align: right !important;
 }
 
+#reviewDiv {
+    width: min(100%, 800px) !important;
+    max-width: 800px !important;
+    margin: 0 auto !important;
+}
+
 #reviewDiv table.mainContent.rounded {
     width: 100% !important;
+    max-width: 100% !important;
     margin: 0 auto 12px !important;
 }
 
@@ -1991,6 +1995,7 @@ main table.rounded td[style*="text-align:right"] {
     background: rgba(55, 6, 23, 0.35) !important;
     color: var(--text-muted) !important;
     font-size: 0.9em !important;
+    text-align: center !important;
 }
 
 /* ---------- Remove legacy border="1" white frames ---------- */
@@ -2331,8 +2336,7 @@ img.flag {
     }
 
     .vl-game-layout {
-        grid-template-columns: minmax(220px, 265px) minmax(0, 1fr) !important;
-        gap: 16px 18px !important;
+        gap: 16px !important;
     }
 }
 
@@ -2340,24 +2344,24 @@ img.flag {
     .vl-game-layout {
         grid-template-columns: minmax(0, 1fr) !important;
         grid-template-rows: auto auto auto !important;
-        gap: 16px !important;
-    }
-
-    .vl-game-media-col {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        max-width: 360px !important;
-        margin: 0 auto !important;
+        gap: 14px !important;
     }
 
     .vl-game-details-col {
         grid-column: 1 !important;
-        grid-row: 2 !important;
+        grid-row: 1 !important;
     }
 
     .vl-game-bottom-media {
         grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    .vl-game-media-col {
+        grid-column: 1 !important;
         grid-row: 3 !important;
+        max-width: none !important;
+        margin: 0 auto !important;
     }
 }
 
@@ -2388,6 +2392,11 @@ img.flag {
 
     .vl-media-tile img {
         max-height: 230px !important;
+    }
+
+    .vl-game-media-col > .vl-media-tile {
+        flex-basis: 160px !important;
+        width: 160px !important;
     }
 }
 
@@ -2853,7 +2862,10 @@ img.flag {
 
       const card = document.createElement("div");
       card.className = "vl-table-card";
-      if (table.classList.contains("centered")) {
+      if (
+        table.classList.contains("centered") ||
+        table.parentElement === document.querySelector("main")
+      ) {
         card.classList.add("centered");
       }
 
@@ -2861,7 +2873,7 @@ img.flag {
         card.style.width = table.style.width;
       }
       if (table.style.maxWidth) {
-        card.style.maxWidth = table.style.maxWidth;
+        card.style.setProperty("max-width", table.style.maxWidth, "important");
       }
       if (table.style.marginTop) {
         card.style.marginTop = table.style.marginTop;
@@ -3527,7 +3539,7 @@ img.flag {
         return "Manual";
       }
       if (type === "screen" && (!clean || /^(screen|screenshots?|main menu|title screen)$/i.test(lower))) {
-        return "Main Menu";
+        return "Title Screen";
       }
       if (clean && !/^image$/i.test(clean)) {
         return clean.replace(/\b\w/g, function (c) {
@@ -3539,7 +3551,7 @@ img.flag {
         manual: "Manual",
         disc: "Disc",
         cartridge: "Cartridge",
-        screen: "Main Menu",
+        screen: "Title Screen",
         artwork:
           fallbackIndex === 0
             ? "Artwork"
@@ -3738,48 +3750,31 @@ img.flag {
       }
     }
 
-    // Group Box Art + Disc / Cartridge / Manual cleanly in the left column
-    let primaryItem = mediaTiles.find(function (item) {
-      return item.type === "box";
-    });
-    if (!primaryItem && mediaTiles.length) {
-      primaryItem = mediaTiles[0];
-    }
-
-    const secondaryItems = mediaTiles.filter(function (item) {
-      return item !== primaryItem;
-    });
-    secondaryItems.sort(function (a, b) {
-      const order = function (t) {
-        if (t === "disc") return 0;
-        if (t === "cartridge") return 1;
-        if (t === "manual") return 2;
-        if (t === "box") return 3;
-        return 4;
-      };
-      return order(a.type) - order(b.type) || a.index - b.index;
+    // Build one centered gallery below the title-screen section, ordered
+    // left to right: Box Art -> Manual -> Cartridge/CD -> additional artwork.
+    const mediaGroupOrder = function (type) {
+      if (type === "box") return 0;
+      if (type === "manual") return 1;
+      if (type === "cartridge" || type === "disc") return 2;
+      return 3;
+    };
+    const orderedMedia = mediaTiles.slice().sort(function (a, b) {
+      return (
+        mediaGroupOrder(a.type) - mediaGroupOrder(b.type) ||
+        a.index - b.index
+      );
     });
 
     const mediaCol = document.createElement("div");
     mediaCol.className = "vl-game-media-col";
-
-    if (primaryItem) {
-      primaryItem.tile.classList.add("vl-tile-primary");
-      mediaCol.appendChild(primaryItem.tile);
-    }
-
-    if (secondaryItems.length === 1) {
-      secondaryItems[0].tile.classList.add("vl-tile-secondary");
-      mediaCol.appendChild(secondaryItems[0].tile);
-    } else if (secondaryItems.length >= 2) {
-      const subgrid = document.createElement("div");
-      subgrid.className = "vl-media-subgrid";
-      secondaryItems.forEach(function (item) {
-        item.tile.classList.add("vl-tile-secondary");
-        subgrid.appendChild(item.tile);
-      });
-      mediaCol.appendChild(subgrid);
-    }
+    orderedMedia.forEach(function (item, idx) {
+      item.tile.classList.add(
+        mediaGroupOrder(item.type) === 0 && idx === 0
+          ? "vl-tile-primary"
+          : "vl-tile-secondary",
+      );
+      mediaCol.appendChild(item.tile);
+    });
 
     // Remove old source columns after moving their media blocks
     sourceCols.forEach(function (sourceCol) {
@@ -3788,18 +3783,32 @@ img.flag {
       }
     });
 
-    if (mediaTiles.length) {
-      layoutRow.appendChild(mediaCol);
-    } else {
-      layoutRow.classList.add("vl-no-media");
-    }
-
     if (screenForm) {
-      const screenTile = makeMediaTile(screenForm, "Main Menu", "screen");
+      // The original viewer form carries its own text caption; hide it so the
+      // standardized tile caption is the only label shown.
+      Array.from(
+        screenForm.querySelectorAll(":scope > div, :scope > span, :scope > p"),
+      ).forEach(function (labelNode) {
+        if (
+          !labelNode.querySelector("input, button, a, img, table, select") &&
+          /^(?:title screen|main menu|screenshots?)$/i.test(
+            String(labelNode.textContent || "").trim(),
+          )
+        ) {
+          labelNode.style.display = "none";
+        }
+      });
+      const screenTile = makeMediaTile(screenForm, "Title Screen", "screen");
       const bottomMedia = document.createElement("div");
       bottomMedia.className = "vl-game-bottom-media";
       bottomMedia.appendChild(screenTile);
       layoutRow.appendChild(bottomMedia);
+    }
+
+    if (orderedMedia.length) {
+      layoutRow.appendChild(mediaCol);
+    } else if (!screenForm) {
+      layoutRow.classList.add("vl-no-media");
     }
 
     // 3. Parse detailsTable rows into 3 structured buckets
