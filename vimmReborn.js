@@ -1,8 +1,8 @@
 // ==UserScript==
 // @name         Vimm's Lair Reborn — Dark Crimson Theme
 // @namespace    https://github.com/VT0X1/Vimm-Reborn
-// @version      1.0.1
-// @description  A modern dark remake of Vimm's Lair with a centered game info board, aligned box/manual artwork, ordered lower media gallery, compact layouts, crimson styling, integrated card footers, ambient backdrop, and copyable hashes.
+// @version      1.1.0
+// @description  A modern dark remake of Vimm's Lair with a balanced 2-column game layout, tiered info/ratings/download cards, dynamic format extension sync, labeled region flags, copyable serials/hashes, crimson styling, and ambient backdrop.
 // @author       VTX
 // @license      MIT
 // @match        *://vimm.net/*
@@ -98,10 +98,13 @@
     /* Complementary neutrals & accents for balanced hierarchy */
     --bg-base:     #060711;
     --bg-surface:  rgba(13, 11, 20, 0.86);
-    --bg-elevated: #15101d;
+    --bg-elevated: #14101d;
+    --bg-card-hi:  #191324;
+    --bg-well:     rgba(6, 5, 12, 0.56);
     --bg-hover:    #231320;
-    --border-col:  #381a27;
-    --border-soft: #271521;
+    --border-col:  rgba(255, 255, 255, 0.08);
+    --border-soft: rgba(255, 255, 255, 0.055);
+    --border-hi:   rgba(255, 255, 255, 0.13);
     --border-hot:  var(--p-crimson);
 
     --text-main:   #f2ede8;
@@ -1068,54 +1071,63 @@ main table.rounded td[style*="width:0px"] {
     white-space: nowrap !important;
 }
 
-/* ---------- Game details layout: centered info board + aligned side artwork + lower media ---------- */
+/* ---------- Game details layout: balanced 2-column media + tiered info/ratings/download ---------- */
 .vl-game-layout {
     display: grid !important;
-    grid-template-columns: minmax(0, 1fr) minmax(330px, 360px) minmax(0, 1fr) !important;
+    grid-template-columns: minmax(250px, 310px) minmax(0, 1fr) !important;
     grid-template-rows: auto auto !important;
-    gap: 22px 24px !important;
-    align-items: center !important;
+    gap: 20px 24px !important;
+    align-items: start !important;
     justify-items: stretch !important;
-    width: min(100%, 1180px) !important;
-    max-width: 1180px !important;
-    margin: 0 auto !important;
+    width: min(100%, 1020px) !important;
+    max-width: 1020px !important;
+    margin: 4px auto 0 !important;
     box-sizing: border-box !important;
+}
+
+.vl-game-layout.vl-no-media {
+    grid-template-columns: minmax(0, 680px) !important;
+    justify-content: center !important;
+}
+
+.vl-game-media-col {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    align-self: start !important;
+    box-sizing: border-box !important;
+}
+
+.vl-media-subgrid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+    width: 100% !important;
+    align-items: stretch !important;
 }
 
 .vl-game-details-col {
     grid-column: 2 !important;
     grid-row: 1 !important;
-    align-self: center !important;
-    justify-self: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 14px !important;
     width: 100% !important;
     min-width: 0 !important;
-    max-width: 360px !important;
-    margin: 0 auto !important;
+    max-width: none !important;
+    margin: 0 !important;
+    align-self: start !important;
     box-sizing: border-box !important;
 }
 
-/* This wrapper only groups the side tiles in the DOM; its children participate
-   directly in the three-column parent grid. */
-.vl-game-media-col {
-    display: contents !important;
-}
-
-.vl-tile-box,
-.vl-tile-manual {
-    grid-row: 1 !important;
-    align-self: center !important;
-    justify-self: center !important;
-    width: min(100%, 245px) !important;
-    min-width: 0 !important;
-    min-height: 330px !important;
-}
-
-.vl-tile-box {
+.vl-game-layout.vl-no-media .vl-game-details-col {
     grid-column: 1 !important;
-}
-
-.vl-tile-manual {
-    grid-column: 3 !important;
 }
 
 .vl-media-tile {
@@ -1125,14 +1137,14 @@ main table.rounded td[style*="width:0px"] {
     justify-content: space-between !important;
     gap: 8px !important;
     min-width: 0 !important;
-    min-height: 245px !important;
+    min-height: 0 !important;
     width: 100% !important;
     padding: 12px !important;
     box-sizing: border-box !important;
-    background: linear-gradient(160deg, rgba(26, 17, 29, 0.96), rgba(12, 10, 19, 0.96)) !important;
+    background: linear-gradient(160deg, rgba(24, 18, 33, 0.94), rgba(14, 11, 22, 0.94)) !important;
     border: 1px solid var(--border-col) !important;
     border-radius: var(--radius) !important;
-    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.20) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
     overflow: hidden !important;
 }
 
@@ -1143,7 +1155,7 @@ main table.rounded td[style*="width:0px"] {
     flex: 1 1 auto !important;
     width: 100% !important;
     min-width: 0 !important;
-    min-height: 190px !important;
+    min-height: 0 !important;
     overflow: hidden !important;
 }
 
@@ -1152,10 +1164,32 @@ main table.rounded td[style*="width:0px"] {
     width: auto !important;
     height: auto !important;
     max-width: 100% !important;
-    max-height: 285px !important;
+    max-height: 280px !important;
     object-fit: contain !important;
-    border-radius: 5px !important;
-    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.24) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.28) !important;
+}
+
+.vl-tile-primary img {
+    max-height: 295px !important;
+}
+
+.vl-tile-secondary img {
+    max-height: 185px !important;
+}
+
+.vl-tile-disc img,
+.vl-tile-cartridge img {
+    box-shadow: none !important;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.45)) !important;
+}
+
+.vl-media-subgrid .vl-media-tile {
+    padding: 10px !important;
+}
+
+.vl-media-subgrid .vl-media-tile img {
+    max-height: 145px !important;
 }
 
 .vl-media-tile table[border="1"] {
@@ -1174,30 +1208,528 @@ main table.rounded td[style*="width:0px"] {
     padding: 0 !important;
 }
 
-.vl-tile-box img,
-.vl-tile-manual img { max-height: 300px !important; }
-.vl-tile-disc img,
-.vl-tile-cartridge img,
-.vl-tile-artwork img { max-height: 235px !important; }
+.vl-media-label {
+    display: block !important;
+    flex: 0 0 auto !important;
+    margin: 0 !important;
+    padding-top: 2px !important;
+    text-align: center !important;
+    color: var(--text-label) !important;
+    font-size: 0.78em !important;
+    font-weight: 600 !important;
+    text-transform: none !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.25 !important;
+}
 
-/* Lower media order is controlled by the script: cartridge first, then the
-   title-screen/main-menu viewer, followed by any extra scans. */
+/* Tiered right-column cards */
+.vl-game-card {
+    background: var(--bg-elevated) !important;
+    border: 1px solid var(--border-col) !important;
+    border-radius: var(--radius) !important;
+    padding: 16px 18px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.vl-card-download {
+    background: var(--bg-card-hi) !important;
+    border-color: var(--border-hi) !important;
+    box-shadow:
+        0 12px 32px rgba(0, 0, 0, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+}
+
+.vl-game-hero-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 6px !important;
+    margin-bottom: 14px !important;
+}
+
+.vl-platform-badge {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 3px 10px !important;
+    border-radius: 999px !important;
+    background: rgba(244, 140, 6, 0.12) !important;
+    border: 1px solid rgba(244, 140, 6, 0.28) !important;
+    color: var(--p-gold) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.72em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.09em !important;
+    line-height: 1.3 !important;
+    margin: 0 !important;
+}
+
+.vl-platform-badge a {
+    color: var(--p-gold) !important;
+    text-decoration: none !important;
+}
+
+.vl-game-title {
+    margin: 0 !important;
+    font-family: var(--font-sans) !important;
+    font-size: clamp(1.35rem, 2.2vw, 1.75rem) !important;
+    font-weight: 750 !important;
+    line-height: 1.2 !important;
+    letter-spacing: -0.02em !important;
+    color: var(--text-main) !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+.vl-game-title-text {
+    display: block !important;
+}
+
+.vl-meta-grid {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 11px 16px !important;
+    padding-top: 13px !important;
+    border-top: 1px solid var(--border-soft) !important;
+}
+
+.vl-meta-item {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    min-width: 0 !important;
+}
+
+.vl-meta-item.vl-meta-full {
+    grid-column: 1 / -1 !important;
+}
+
+.vl-meta-label {
+    font-family: var(--font-sans) !important;
+    font-size: 0.74em !important;
+    font-weight: 600 !important;
+    color: var(--text-label) !important;
+    letter-spacing: 0.02em !important;
+    line-height: 1.2 !important;
+}
+
+.vl-meta-value {
+    font-family: var(--font-sans) !important;
+    font-size: 0.93em !important;
+    font-weight: 500 !important;
+    color: var(--text-main) !important;
+    line-height: 1.4 !important;
+    min-width: 0 !important;
+}
+
+.vl-region-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+}
+
+.vl-region-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid var(--border-col) !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.84em !important;
+    font-weight: 550 !important;
+    color: var(--text-main) !important;
+    line-height: 1.25 !important;
+}
+
+.vl-region-pill img.flag {
+    display: block !important;
+    width: auto !important;
+    height: 12px !important;
+    border-radius: 2px !important;
+}
+
+#serials.vl-serial-list {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    gap: 6px !important;
+    font-family: var(--font-mono) !important;
+    font-size: 1em !important;
+}
+
+.vl-serial-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    background: var(--bg-well) !important;
+    border: 1px solid var(--border-col) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.84em !important;
+    font-weight: 500 !important;
+    color: var(--text-main) !important;
+    line-height: 1.35 !important;
+}
+
+.vl-serial-code {
+    user-select: all !important;
+    letter-spacing: 0.02em !important;
+}
+
+.vl-serial-copy {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 2px !important;
+    margin: 0 !important;
+    border: none !important;
+    border-radius: 4px !important;
+    background: transparent !important;
+    color: var(--text-dim) !important;
+    box-shadow: none !important;
+    cursor: pointer !important;
+    line-height: 1 !important;
+}
+
+.vl-serial-copy:hover {
+    color: var(--p-gold) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+}
+
+.vl-serial-copy.vc-copied {
+    color: var(--success) !important;
+}
+
+/* Card 2: Community Ratings bar */
+.vl-card-subheader {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 10px !important;
+    margin-bottom: 12px !important;
+}
+
+.vl-card-eyebrow {
+    font-family: var(--font-sans) !important;
+    font-size: 0.76em !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.08em !important;
+    color: var(--text-label) !important;
+}
+
+.vl-rate-pill {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    padding: 4px 11px !important;
+    border-radius: 999px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.8em !important;
+    font-weight: 600 !important;
+    color: var(--p-gold) !important;
+    background: rgba(244, 140, 6, 0.12) !important;
+    border: 1px solid rgba(244, 140, 6, 0.28) !important;
+    text-decoration: none !important;
+    line-height: 1.3 !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.vl-rate-pill:hover {
+    background: rgba(244, 140, 6, 0.22) !important;
+    border-color: rgba(255, 186, 8, 0.52) !important;
+    color: #ffe08a !important;
+    text-decoration: none !important;
+}
+
+.vl-ratings-bar {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(150px, 1.4fr) !important;
+    gap: 10px !important;
+    align-items: stretch !important;
+}
+
+.vl-ratings-bar.vl-ratings-single {
+    grid-template-columns: minmax(0, 1fr) !important;
+}
+
+.vl-rating-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 5px !important;
+    padding: 10px 8px !important;
+    border-radius: 9px !important;
+    background: var(--bg-well) !important;
+    border: 1px solid var(--border-soft) !important;
+    text-align: center !important;
+    min-width: 0 !important;
+}
+
+.vl-rating-stat.vl-rating-overall {
+    background: linear-gradient(155deg, rgba(244, 140, 6, 0.09), rgba(20, 16, 29, 0.72)) !important;
+    border-color: rgba(244, 140, 6, 0.24) !important;
+    padding: 10px 12px !important;
+}
+
+.vl-rating-stat-label {
+    font-family: var(--font-sans) !important;
+    font-size: 0.74em !important;
+    font-weight: 600 !important;
+    color: var(--text-label) !important;
+    line-height: 1.2 !important;
+}
+
+.vl-rating-overall .vl-score-badge {
+    font-size: 1.02em !important;
+    padding: 2px 10px !important;
+}
+
+.vl-rating-votes {
+    font-family: var(--font-sans) !important;
+    font-size: 0.74em !important;
+    font-weight: 500 !important;
+    color: var(--text-label) !important;
+    line-height: 1.2 !important;
+}
+
+.vl-score-unrated {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 38px !important;
+    padding: 1px 7px !important;
+    border-radius: 5px !important;
+    border: 1px solid var(--border-col) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
+    color: var(--text-dim) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.86em !important;
+    font-weight: 600 !important;
+}
+
+/* Card 3: Download & File Info */
+.vl-filename-box {
+    padding: 9px 12px !important;
+    border-radius: 8px !important;
+    background: var(--bg-well) !important;
+    border: 1px solid var(--border-soft) !important;
+    font-family: var(--font-mono) !important;
+    font-size: 0.83em !important;
+    font-weight: 500 !important;
+    font-style: normal !important;
+    color: var(--text-main) !important;
+    line-height: 1.45 !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+    margin-bottom: 12px !important;
+    user-select: all !important;
+}
+
+.vl-filename-box td {
+    display: block !important;
+    padding: 0 !important;
+    font-style: normal !important;
+}
+
+.vl-filename-text {
+    display: block !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+    overflow-wrap: anywhere !important;
+}
+
+.vl-filename-box b,
+.vl-filename-box i,
+.vl-filename-box strong,
+.vl-filename-box em {
+    font-family: var(--font-mono) !important;
+    font-style: normal !important;
+    font-weight: 500 !important;
+    font-size: inherit !important;
+    color: inherit !important;
+}
+
+.vl-dl-options-grid {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)) !important;
+    gap: 10px 14px !important;
+    margin-bottom: 12px !important;
+    align-items: end !important;
+}
+
+.vl-dl-field {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+}
+
+.vl-dl-field-label {
+    font-family: var(--font-sans) !important;
+    font-size: 0.74em !important;
+    font-weight: 600 !important;
+    color: var(--text-label) !important;
+    line-height: 1.2 !important;
+}
+
+.vl-dl-field-value {
+    display: flex !important;
+    align-items: center !important;
+    min-height: 34px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.92em !important;
+    font-weight: 500 !important;
+    color: var(--text-main) !important;
+}
+
+.vl-format-control {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    flex-wrap: wrap !important;
+}
+
+.vl-dl-field select {
+    height: 34px !important;
+    padding: 4px 10px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.88em !important;
+    background: var(--bg-well) !important;
+    border: 1px solid var(--border-col) !important;
+    border-radius: 7px !important;
+}
+
+.vl-btn-key {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 5px !important;
+    height: 34px !important;
+    padding: 0 11px !important;
+    box-sizing: border-box !important;
+    border-radius: 7px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.82em !important;
+    font-weight: 600 !important;
+    color: var(--p-gold) !important;
+    background: rgba(244, 140, 6, 0.1) !important;
+    border: 1px solid rgba(244, 140, 6, 0.28) !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease !important;
+}
+
+.vl-btn-key:hover {
+    background: rgba(244, 140, 6, 0.2) !important;
+    border-color: rgba(255, 186, 8, 0.5) !important;
+    color: #ffe08a !important;
+    text-decoration: none !important;
+}
+
+.vl-hashes-box {
+    border-radius: 9px !important;
+    background: var(--bg-well) !important;
+    border: 1px solid var(--border-soft) !important;
+    padding: 4px 10px !important;
+    margin-bottom: 14px !important;
+}
+
+.vl-hash-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+}
+
+.vl-hash-table td {
+    padding: 7px 4px !important;
+    border-bottom: 1px solid var(--border-soft) !important;
+    vertical-align: middle !important;
+}
+
+.vl-hash-table tr:last-child td {
+    border-bottom: none !important;
+}
+
+.vl-hash-table td:first-child {
+    width: 68px !important;
+    white-space: nowrap !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.76em !important;
+    font-weight: 600 !important;
+    color: var(--text-label) !important;
+}
+
+.vl-hash-toggle-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 3px 8px !important;
+    border-radius: 5px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    line-height: 1.4 !important;
+    color: var(--text-muted) !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    border: 1px solid var(--border-col) !important;
+    cursor: pointer !important;
+    white-space: nowrap !important;
+    user-select: none !important;
+    transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.vl-hash-toggle-btn:hover {
+    color: var(--p-gold) !important;
+    border-color: rgba(244, 140, 6, 0.45) !important;
+    background: rgba(244, 140, 6, 0.12) !important;
+}
+
+.vl-dl-cta-area {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 8px !important;
+    width: 100% !important;
+}
+
+.vl-dl-cta-area #dl-form {
+    width: 100% !important;
+    margin: 0 !important;
+}
+
+.vl-dl-notice {
+    padding: 10px 12px !important;
+    border-radius: 8px !important;
+    background: rgba(208, 0, 0, 0.1) !important;
+    border: 1px solid rgba(208, 0, 0, 0.28) !important;
+    color: var(--text-muted) !important;
+    font-size: 0.88em !important;
+    text-align: center !important;
+}
+
+.vl-sr-hidden {
+    display: none !important;
+}
+
+/* Lower media viewer (Main Menu / Screenshots) */
 .vl-game-bottom-media {
     grid-column: 1 / -1 !important;
     grid-row: 2 !important;
     display: grid !important;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)) !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)) !important;
     align-items: stretch !important;
     justify-content: center !important;
     gap: 14px !important;
-    width: min(100%, 850px) !important;
+    width: 100% !important;
     min-width: 0 !important;
     margin: 0 auto !important;
     box-sizing: border-box !important;
-}
-
-.vl-game-bottom-media > .vl-media-tile {
-    min-height: 255px !important;
 }
 
 .vl-tile-screen {
@@ -1260,24 +1792,6 @@ main table.rounded td[style*="width:0px"] {
     padding: 4px 11px !important;
     font-size: 0.95em !important;
     line-height: 1.2 !important;
-}
-
-.vl-media-label {
-    display: block !important;
-    flex: 0 0 auto !important;
-    margin: 0 !important;
-    padding-top: 6px !important;
-    text-align: center !important;
-    color: var(--text-label) !important;
-    font-size: 0.72em !important;
-    font-weight: 700 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.1em !important;
-    line-height: 1.2 !important;
-}
-
-.vl-game-layout table.rounded.cellpadding1 td {
-    padding: 7px 14px !important;
 }
 
 /* ---------- IMDb/Metacritic-style colored rating pills ---------- */
@@ -1561,13 +2075,16 @@ tr.goodHash td {
 }
 
 .vc-copy-btn {
-    padding: 2px 7px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 4px !important;
+    padding: 3px 8px !important;
     font-family: var(--font-sans) !important;
     font-size: 11px !important;
     font-weight: 600 !important;
     line-height: 1.4 !important;
     color: var(--text-muted) !important;
-    background: #0b0912 !important;
+    background: rgba(255, 255, 255, 0.045) !important;
     border: 1px solid var(--border-col) !important;
     border-radius: 5px !important;
     box-shadow: none !important;
@@ -1616,42 +2133,78 @@ input[type="reset"]:hover {
     box-shadow: none !important;
 }
 
-/* Primary safe Download button */
+/* Primary high-contrast Download CTA */
 #dl-form button,
 #dl-form input[type="submit"],
-.vl-btn-download {
-    background: rgba(52, 211, 153, 0.14) !important;
-    color: #7ee8be !important;
-    border: 1px solid rgba(52, 211, 153, 0.45) !important;
-    padding: 7px 16px !important;
-    min-width: 126px !important;
-    font-weight: 650 !important;
-    box-shadow: none !important;
+.vl-btn-download,
+.vl-btn-download-primary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    width: 100% !important;
+    background: linear-gradient(180deg, #34d399 0%, #10b981 100%) !important;
+    color: #041b11 !important;
+    border: 1px solid rgba(167, 243, 208, 0.55) !important;
+    border-radius: 9px !important;
+    padding: 11px 18px !important;
+    min-width: 140px !important;
+    font-family: var(--font-sans) !important;
+    font-size: 0.98em !important;
+    font-weight: 750 !important;
+    letter-spacing: 0.01em !important;
+    box-shadow:
+        0 4px 16px rgba(16, 185, 129, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35) !important;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease !important;
 }
 
 #dl-form button:hover,
 #dl-form input[type="submit"]:hover,
-.vl-btn-download:hover {
-    background: rgba(52, 211, 153, 0.24) !important;
-    border-color: rgba(110, 231, 183, 0.72) !important;
-    color: #c2f8e2 !important;
-    box-shadow: none !important;
+.vl-btn-download:hover,
+.vl-btn-download-primary:hover {
+    background: linear-gradient(180deg, #4ade80 0%, #16a34a 100%) !important;
+    border-color: rgba(187, 247, 208, 0.78) !important;
+    color: #02140c !important;
+    transform: translateY(-1px) !important;
+    box-shadow:
+        0 8px 22px rgba(16, 185, 129, 0.42),
+        inset 0 1px 0 rgba(255, 255, 255, 0.42) !important;
+}
+
+.vl-dl-btn-sep {
+    opacity: 0.55 !important;
+    font-weight: 600 !important;
+}
+
+.vl-dl-btn-size {
+    font-weight: 650 !important;
+    font-variant-numeric: tabular-nums !important;
 }
 
 /* Secondary Play Online button */
-.vl-btn-play {
-    background: rgba(255, 255, 255, 0.04) !important;
-    color: #e6e1dc !important;
+.vl-btn-play,
+.vl-btn-play-secondary {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 7px !important;
+    width: 100% !important;
+    background: rgba(255, 255, 255, 0.045) !important;
+    color: var(--text-main) !important;
     border: 1px solid var(--border-col) !important;
-    padding: 7px 16px !important;
+    border-radius: 9px !important;
+    padding: 9px 16px !important;
     min-width: 126px !important;
-    font-weight: 550 !important;
+    font-family: var(--font-sans) !important;
+    font-weight: 600 !important;
     box-shadow: none !important;
 }
 
-.vl-btn-play:hover {
+.vl-btn-play:hover,
+.vl-btn-play-secondary:hover {
     background: rgba(140, 200, 255, 0.12) !important;
-    border-color: rgba(140, 200, 255, 0.45) !important;
+    border-color: rgba(140, 200, 255, 0.42) !important;
     color: #bfe2ff !important;
     box-shadow: none !important;
 }
@@ -1778,18 +2331,34 @@ img.flag {
     }
 
     .vl-game-layout {
-        grid-template-columns: minmax(0, 1fr) minmax(310px, 360px) minmax(0, 1fr) !important;
+        grid-template-columns: minmax(220px, 265px) minmax(0, 1fr) !important;
+        gap: 16px 18px !important;
+    }
+}
+
+@media (max-width: 780px) {
+    .vl-game-layout {
+        grid-template-columns: minmax(0, 1fr) !important;
+        grid-template-rows: auto auto auto !important;
         gap: 16px !important;
     }
 
-    .vl-game-details-col {
-        grid-column: 2 !important;
+    .vl-game-media-col {
+        grid-column: 1 !important;
         grid-row: 1 !important;
         max-width: 360px !important;
+        margin: 0 auto !important;
     }
 
-    .vl-tile-box { grid-column: 1 !important; }
-    .vl-tile-manual { grid-column: 3 !important; }
+    .vl-game-details-col {
+        grid-column: 1 !important;
+        grid-row: 2 !important;
+    }
+
+    .vl-game-bottom-media {
+        grid-column: 1 !important;
+        grid-row: 3 !important;
+    }
 }
 
 @media (max-width: 640px) {
@@ -1805,42 +2374,16 @@ img.flag {
         flex: 0 0 100% !important;
     }
 
-    .vl-game-layout {
-        grid-template-columns: minmax(0, 1fr) !important;
-        grid-template-rows: auto auto auto auto !important;
-        gap: 14px !important;
+    .vl-ratings-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
     }
 
-    .vl-game-details-col {
-        grid-column: 1 !important;
-        grid-row: 1 !important;
-        max-width: 440px !important;
-    }
-
-    .vl-tile-box,
-    .vl-tile-manual {
-        grid-column: 1 !important;
-        width: min(100%, 300px) !important;
-        min-height: 220px !important;
-    }
-
-    .vl-tile-box { grid-row: 2 !important; }
-    .vl-tile-manual { grid-row: 3 !important; }
-
-    .vl-game-bottom-media {
-        grid-column: 1 !important;
-        grid-row: 4 !important;
-        grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)) !important;
-        width: 100% !important;
+    .vl-meta-grid {
+        grid-template-columns: 1fr !important;
     }
 
     .vl-media-tile {
-        min-height: 205px !important;
-        padding: 9px !important;
-    }
-
-    .vl-media-tile-body {
-        min-height: 165px !important;
+        padding: 10px !important;
     }
 
     .vl-media-tile img {
@@ -1993,7 +2536,7 @@ img.flag {
     }
     if (
       img.closest(
-        'table[border="1"], #reviewDiv, #hashPopup, dialog, nav#menu, nav#navbar',
+        'table[border="1"], .vl-game-layout, #reviewDiv, #hashPopup, dialog, nav#menu, nav#navbar',
       )
     ) {
       return true;
@@ -2602,6 +3145,267 @@ img.flag {
     });
   }
 
+  function createSvgIcon(width, height, defs) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("width", String(width));
+    svg.setAttribute("height", String(height));
+    svg.setAttribute("aria-hidden", "true");
+    svg.style.flexShrink = "0";
+
+    if (defs.fill) {
+      svg.setAttribute("fill", defs.fill);
+    } else {
+      svg.setAttribute("fill", "none");
+      svg.setAttribute("stroke", "currentColor");
+      svg.setAttribute("stroke-width", String(defs.strokeWidth || 2));
+      svg.setAttribute("stroke-linecap", "round");
+      svg.setAttribute("stroke-linejoin", "round");
+    }
+
+    for (const item of defs.shapes || []) {
+      const node = document.createElementNS(svgNS, item.tag);
+      for (const [k, v] of Object.entries(item.attrs || {})) {
+        node.setAttribute(k, String(v));
+      }
+      svg.appendChild(node);
+    }
+    return svg;
+  }
+
+  function createClipboardIcon() {
+    return createSvgIcon(12, 12, {
+      strokeWidth: 2,
+      shapes: [
+        { tag: "rect", attrs: { x: 9, y: 9, width: 13, height: 13, rx: 2, ry: 2 } },
+        { tag: "path", attrs: { d: "M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" } },
+      ],
+    });
+  }
+
+  function createCheckIcon() {
+    return createSvgIcon(12, 12, {
+      strokeWidth: 2.5,
+      shapes: [{ tag: "polyline", attrs: { points: "20 6 9 17 4 12" } }],
+    });
+  }
+
+  function createDownloadIcon() {
+    return createSvgIcon(16, 16, {
+      strokeWidth: 2.4,
+      shapes: [
+        { tag: "path", attrs: { d: "M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" } },
+        { tag: "polyline", attrs: { points: "7 10 12 15 17 10" } },
+        { tag: "line", attrs: { x1: 12, y1: 15, x2: 12, y2: 3 } },
+      ],
+    });
+  }
+
+  function createKeyIcon() {
+    return createSvgIcon(14, 14, {
+      strokeWidth: 2,
+      shapes: [
+        { tag: "circle", attrs: { cx: 7.5, cy: 15.5, r: 4.5 } },
+        { tag: "path", attrs: { d: "m21 2-9.6 9.6" } },
+        { tag: "path", attrs: { d: "m15.5 7.5 3 3L22 7l-3-3" } },
+      ],
+    });
+  }
+
+  function createStarIcon() {
+    return createSvgIcon(12, 12, {
+      fill: "currentColor",
+      shapes: [
+        { tag: "path", attrs: { d: "M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z" } },
+      ],
+    });
+  }
+
+  function createPlayIcon() {
+    return createSvgIcon(14, 14, {
+      fill: "currentColor",
+      shapes: [{ tag: "polygon", attrs: { points: "6 3 20 12 6 21 6 3" } }],
+    });
+  }
+
+  function decodeCanvasText(canvas) {
+    const b64 = canvas ? String(canvas.getAttribute("data-v") || "") : "";
+    if (!b64 || b64 === "null") {
+      return "";
+    }
+    try {
+      const binary = atob(b64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      return new TextDecoder().decode(bytes).trim();
+    } catch (_) {
+      try {
+        return atob(b64).trim();
+      } catch (__) {
+        return "";
+      }
+    }
+  }
+
+  function readCanvasAwareText(node) {
+    if (!node) return "";
+    const text = String(node.textContent || "").trim();
+    if (text) return text;
+    const canvas = node.matches && node.matches("canvas")
+      ? node
+      : node.querySelector && node.querySelector("canvas[data-v]");
+    return decodeCanvasText(canvas);
+  }
+
+  function getFlagLabel(img) {
+    const raw = String(
+      img.getAttribute("title") || img.getAttribute("alt") || "",
+    ).trim();
+    if (raw) {
+      return raw;
+    }
+    const srcAttr = String(img.getAttribute("src") || "");
+    const m = /\/([^/?#]+)\.[a-z0-9]+(?:[?#]|$)/i.exec(srcAttr);
+    if (m) {
+      try {
+        return decodeURIComponent(m[1]).replace(/[_-]+/g, " ").trim();
+      } catch (_) {
+        return m[1].replace(/[_-]+/g, " ").trim();
+      }
+    }
+    return "Region";
+  }
+
+  function enhanceSerialsElement(serialsEl) {
+    if (!serialsEl || serialsEl.dataset.vlObserved === "1") {
+      return;
+    }
+    serialsEl.dataset.vlObserved = "1";
+    serialsEl.classList.add("vl-serial-list");
+
+    let isFormatting = false;
+
+    function formatSerials() {
+      if (isFormatting) {
+        return;
+      }
+      const rawHtml = String(serialsEl.innerHTML || "");
+      const withBreaks = rawHtml
+        .replace(/<br\s*\/?>/gi, "\n")
+        .replace(/<[^>]+>/g, " ");
+      const tokens = withBreaks
+        .split(/[\r\n,]+/)
+        .map(function (s) {
+          return s.replace(/\s+/g, " ").trim();
+        })
+        .filter(Boolean);
+
+      if (!tokens.length) {
+        return;
+      }
+
+      isFormatting = true;
+      serialsEl.textContent = "";
+      tokens.forEach(function (code) {
+        const pill = document.createElement("span");
+        pill.className = "vl-serial-pill";
+
+        const codeSpan = document.createElement("span");
+        codeSpan.className = "vl-serial-code";
+        codeSpan.textContent = code;
+        pill.appendChild(codeSpan);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "vl-serial-copy";
+        copyBtn.title = "Copy serial " + code;
+        copyBtn.setAttribute("aria-label", "Copy serial " + code);
+        copyBtn.appendChild(createClipboardIcon());
+        copyBtn.addEventListener("click", function () {
+          copyTextToClipboard(code)
+            .then(function () {
+              copyBtn.classList.add("vc-copied");
+              copyBtn.textContent = "";
+              copyBtn.appendChild(createCheckIcon());
+              setTimeout(function () {
+                copyBtn.classList.remove("vc-copied");
+                copyBtn.textContent = "";
+                copyBtn.appendChild(createClipboardIcon());
+              }, 1200);
+            })
+            .catch(function (error) {
+              console.warn("[vimms-reborn] Clipboard copy failed:", error);
+            });
+        });
+        pill.appendChild(copyBtn);
+        serialsEl.appendChild(pill);
+      });
+      isFormatting = false;
+    }
+
+    formatSerials();
+    const obs = new MutationObserver(function () {
+      if (isFormatting) {
+        return;
+      }
+      // Our own DOM rebuild must not re-trigger the observer in a loop.
+      obs.disconnect();
+      formatSerials();
+      obs.observe(serialsEl, { childList: true });
+    });
+    obs.observe(serialsEl, { childList: true });
+  }
+
+  function createHashToggleProxy(nativeToggle) {
+    if (!nativeToggle) {
+      return null;
+    }
+
+    nativeToggle.classList.add("vl-sr-hidden");
+
+    const proxy = document.createElement("button");
+    proxy.type = "button";
+    proxy.className = "vl-hash-toggle-btn";
+    proxy.title = "Show or hide MD5 and SHA-1 verification hashes";
+
+    function isAnyHashVisible() {
+      const rows = Array.from(document.querySelectorAll("tr.goodHash"));
+      return rows.some(function (r) {
+        if (r.style.display === "none") return false;
+        if (r.style.display) return true;
+        return window.getComputedStyle(r).display !== "none";
+      });
+    }
+
+    function updateLabel() {
+      const anyVisible = isAnyHashVisible();
+      proxy.textContent = anyVisible ? "MD5 / SHA-1 \u25B4" : "MD5 / SHA-1 \u25BE";
+      proxy.setAttribute("aria-expanded", anyVisible ? "true" : "false");
+    }
+
+    updateLabel();
+
+    proxy.addEventListener("click", function () {
+      const wasVisible = isAnyHashVisible();
+      try {
+        nativeToggle.click();
+      } catch (_) {}
+      setTimeout(function () {
+        if (isAnyHashVisible() === wasVisible) {
+          document.querySelectorAll("tr.goodHash").forEach(function (r) {
+            r.style.display = wasVisible ? "none" : "table-row";
+          });
+        }
+        updateLabel();
+      }, 0);
+    });
+
+    return proxy;
+  }
+
   function enhanceGamePageLayout() {
     const detailsTable = document.querySelector(
       "main table.rounded.cellpadding1",
@@ -2619,37 +3423,31 @@ img.flag {
     layoutRow.classList.add("vl-game-layout");
     detailsCol.classList.add("vl-game-details-col");
 
-    // Keep the original download and play controls, but give them consistent styling.
-    const dlBtn = detailsTable.querySelector(
-      '#dl-form button, #dl-form input[type="submit"]',
-    );
-    if (dlBtn) {
-      dlBtn.classList.add("vl-btn-download");
-    }
-    detailsTable
-      .querySelectorAll('button, input[type="submit"], input[type="button"]')
-      .forEach(function (btn) {
-        const label = String(
-          btn.tagName === "INPUT" ? btn.value : btn.textContent || "",
-        ).trim();
-        if (/^play\s*online$/i.test(label)) {
-          btn.classList.add("vl-btn-play");
-        }
-      });
+    const mainRoot = detailsTable.closest("main") || document.querySelector("main");
 
-    const dlRow = detailsTable.querySelector("#dl-row");
-    if (dlRow) {
-      Array.from(dlRow.cells || []).forEach(function (cell) {
-        if (
-          /^\s*[\d.,]+\s*(?:bytes?|kb|mb|gb)\s*$/i.test(cell.textContent || "")
-        ) {
-          cell.classList.add("vl-dl-size");
-        }
-      });
+    // 1. Collect page-level platform badge & game title sitting above layoutRow
+    let platformEl = null;
+    let titleEl = null;
+    if (mainRoot) {
+      const sec = mainRoot.querySelector(".sectionTitle");
+      if (
+        sec &&
+        !layoutRow.contains(sec) &&
+        (layoutRow.compareDocumentPosition(sec) & Node.DOCUMENT_POSITION_PRECEDING)
+      ) {
+        platformEl = sec;
+      }
+      const h2 = mainRoot.querySelector("h2:not(#reviews)");
+      if (
+        h2 &&
+        !layoutRow.contains(h2) &&
+        (layoutRow.compareDocumentPosition(h2) & Node.DOCUMENT_POSITION_PRECEDING)
+      ) {
+        titleEl = h2;
+      }
     }
 
-    // Vimm distributes game artwork among sibling columns. Collect all those
-    // elements first, then rebuild them into deliberate top and bottom rows.
+    // 2. Collect all media assets from sibling columns & manual scan inside detailsCol
     const sourceCols = Array.from(layoutRow.children).filter(function (child) {
       return (
         child !== detailsCol &&
@@ -2665,7 +3463,7 @@ img.flag {
     const mediaTiles = [];
     const usedBlocks = new Set();
     const mediaLabelPattern =
-      /^(?:box|cover|front cover|back cover|disc|disk|cd|dvd|cartridge|cart|manual|screenshots?|title screen|main menu|gameplay|artwork|label)$/i;
+      /^(?:box|box art|cover|front cover|back cover|disc|disk|cd|dvd|cartridge|cart|manual|screenshots?|title screen|main menu|gameplay|artwork|label)$/i;
 
     function readNodeLabel(node) {
       if (!node || node.nodeType !== 1) return "";
@@ -2710,7 +3508,50 @@ img.flag {
       return "artwork";
     }
 
-    function inferAssetLabel(img, type, fallbackIndex) {
+    function standardizeMediaLabel(rawLabel, type, fallbackIndex) {
+      const clean = String(rawLabel || "")
+        .replace(/[_-]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+      const lower = clean.toLowerCase();
+      if (type === "box" && (!clean || /^(box|cover|box art|front cover)$/i.test(lower))) {
+        return "Box Art";
+      }
+      if (type === "disc" && (!clean || /^(disc|disk|cd|dvd|label)$/i.test(lower))) {
+        return "Disc";
+      }
+      if (type === "cartridge" && (!clean || /^(cart|cartridge)$/i.test(lower))) {
+        return "Cartridge";
+      }
+      if (type === "manual" && (!clean || /^manual$/i.test(lower))) {
+        return "Manual";
+      }
+      if (type === "screen" && (!clean || /^(screen|screenshots?|main menu|title screen)$/i.test(lower))) {
+        return "Main Menu";
+      }
+      if (clean && !/^image$/i.test(clean)) {
+        return clean.replace(/\b\w/g, function (c) {
+          return c.toUpperCase();
+        });
+      }
+      const defaults = {
+        box: "Box Art",
+        manual: "Manual",
+        disc: "Disc",
+        cartridge: "Cartridge",
+        screen: "Main Menu",
+        artwork:
+          fallbackIndex === 0
+            ? "Artwork"
+            : `Artwork ${fallbackIndex + 1}`,
+      };
+      return defaults[type] || "Artwork";
+    }
+
+    function inferAssetLabel(img, type, fallbackIndex, adjacent) {
+      if (adjacent) {
+        return standardizeMediaLabel(adjacent, type, fallbackIndex);
+      }
       const src = String(
         (img && (img.currentSrc || img.getAttribute("src"))) || "",
       );
@@ -2726,22 +3567,7 @@ img.flag {
       const alt = String(
         (img && (img.getAttribute("alt") || img.getAttribute("title"))) || "",
       ).trim();
-      const supplied = fromParam || alt;
-      if (supplied && supplied.length <= 36 && !/^image$/i.test(supplied)) {
-        return supplied.replace(/[_-]+/g, " ");
-      }
-      const labels = {
-        box: "Box",
-        manual: "Manual",
-        disc: "Disc",
-        cartridge: "Cartridge",
-        screen: "Main menu",
-        artwork:
-          fallbackIndex === 0
-            ? "Artwork"
-            : `Additional artwork ${fallbackIndex + 1}`,
-      };
-      return labels[type] || "Artwork";
+      return standardizeMediaLabel(fromParam || alt, type, fallbackIndex);
     }
 
     function makeMediaTile(content, label, type) {
@@ -2768,7 +3594,8 @@ img.flag {
         img.closest(".centered") ||
         (anchor &&
         anchor.parentElement &&
-        anchor.parentElement.tagName === "DIV"
+        anchor.parentElement.tagName === "DIV" &&
+        !anchor.parentElement.contains(detailsTable)
           ? anchor.parentElement
           : anchor) ||
         img
@@ -2822,18 +3649,76 @@ img.flag {
       )
         return;
       usedBlocks.add(block);
-      const label = adjacentLabel(block);
-      const type = inferAssetType(img, label, index);
-      const tile = makeMediaTile(
-        block,
-        label || inferAssetLabel(img, type, index),
-        type,
-      );
+      const adj = adjacentLabel(block);
+      const type = inferAssetType(img, adj, index);
+      const label = inferAssetLabel(img, type, index, adj);
+      const tile = makeMediaTile(block, label, type);
       mediaTiles.push({ tile: tile, type: type, index: index });
     });
 
-    // Some games place a scanned manual inside the information column. Move
-    // only the image wrapper, never the actual download/details table.
+    // Vimm also places disc/cartridge artwork (and sometimes a manual scan)
+    // inside the information column, directly below the details table.
+    // Collect those assets before the old table column is cleared.
+    const detailsAssetImages = Array.from(detailsCol.querySelectorAll("img")).filter(
+      function (img) {
+        if (detailsTable.contains(img)) return false;
+        if (
+          img.classList.contains("flag") ||
+          img.closest("form, #screenShot, nav, header, footer")
+        ) {
+          return false;
+        }
+        const src = String(img.getAttribute("src") || "");
+        if (/\/flags?\//i.test(src)) return false;
+        const knownAsset =
+          /[?&](?:type|kind)=(?:box|cover|disc|disk|cd|dvd|cart|cartridge|manual|label)|\/(?:boxes|covers|discs|cds|cartridges|manuals)\//i.test(
+            src,
+          );
+        const anchor = img.closest("a");
+        const hasMediaWrapper = Boolean(
+          img.closest('table[border="1"], figure, .centered') ||
+            (anchor &&
+              anchor.parentElement &&
+              anchor.parentElement.tagName === "DIV"),
+        );
+        const width = Math.max(
+          Number(img.getAttribute("width") || 0),
+          Number(img.naturalWidth || 0),
+          Number(img.clientWidth || 0),
+        );
+        const height = Math.max(
+          Number(img.getAttribute("height") || 0),
+          Number(img.naturalHeight || 0),
+          Number(img.clientHeight || 0),
+        );
+        return knownAsset || hasMediaWrapper || (width >= 72 && height >= 72);
+      },
+    );
+    detailsAssetImages.forEach(function (img) {
+      const block = mediaBlockForImage(img);
+      if (
+        !block ||
+        block === layoutRow ||
+        block === detailsCol ||
+        block === detailsTable ||
+        block.contains(detailsTable) ||
+        usedBlocks.has(block)
+      ) {
+        return;
+      }
+      usedBlocks.add(block);
+      const adj = adjacentLabel(block);
+      const idx = mediaTiles.length;
+      const type = inferAssetType(img, adj, idx);
+      const label = inferAssetLabel(img, type, idx, adj);
+      mediaTiles.push({
+        tile: makeMediaTile(block, label, type),
+        type: type,
+        index: idx,
+      });
+    });
+
+    // Some games place a scanned manual link inside the details table itself.
     const manualLink = detailsCol.querySelector('a[href*="/manual/"]');
     const manualImage = manualLink && manualLink.querySelector("img");
     if (manualImage) {
@@ -2853,77 +3738,838 @@ img.flag {
       }
     }
 
-    // Only one box image and one manual occupy the left/right positions.
-    // Any duplicate or other media remains in the lower strip.
-    const topTiles = [];
-    const lowerTiles = [];
-    let hasBox = false;
-    let hasManual = false;
-    mediaTiles.forEach(function (item) {
-      if (item.type === "box" && !hasBox) {
-        hasBox = true;
-        topTiles.push(item);
-      } else if (item.type === "manual" && !hasManual) {
-        hasManual = true;
-        topTiles.push(item);
-      } else {
-        lowerTiles.push(item);
+    // Group Box Art + Disc / Cartridge / Manual cleanly in the left column
+    let primaryItem = mediaTiles.find(function (item) {
+      return item.type === "box";
+    });
+    if (!primaryItem && mediaTiles.length) {
+      primaryItem = mediaTiles[0];
+    }
+
+    const secondaryItems = mediaTiles.filter(function (item) {
+      return item !== primaryItem;
+    });
+    secondaryItems.sort(function (a, b) {
+      const order = function (t) {
+        if (t === "disc") return 0;
+        if (t === "cartridge") return 1;
+        if (t === "manual") return 2;
+        if (t === "box") return 3;
+        return 4;
+      };
+      return order(a.type) - order(b.type) || a.index - b.index;
+    });
+
+    const mediaCol = document.createElement("div");
+    mediaCol.className = "vl-game-media-col";
+
+    if (primaryItem) {
+      primaryItem.tile.classList.add("vl-tile-primary");
+      mediaCol.appendChild(primaryItem.tile);
+    }
+
+    if (secondaryItems.length === 1) {
+      secondaryItems[0].tile.classList.add("vl-tile-secondary");
+      mediaCol.appendChild(secondaryItems[0].tile);
+    } else if (secondaryItems.length >= 2) {
+      const subgrid = document.createElement("div");
+      subgrid.className = "vl-media-subgrid";
+      secondaryItems.forEach(function (item) {
+        item.tile.classList.add("vl-tile-secondary");
+        subgrid.appendChild(item.tile);
+      });
+      mediaCol.appendChild(subgrid);
+    }
+
+    // Remove old source columns after moving their media blocks
+    sourceCols.forEach(function (sourceCol) {
+      if (sourceCol.parentElement === layoutRow) {
+        sourceCol.remove();
       }
     });
 
-    // Preserve the requested lower ordering: cartridge first, main-menu
-    // screenshot second, then discs and any additional artwork.
-    let screenTile = null;
-    if (screenForm) {
-      screenTile = makeMediaTile(screenForm, "Main menu", "screen");
-    }
-    lowerTiles.sort(function (a, b) {
-      const priority = function (type) {
-        if (type === "cartridge") return 0;
-        if (type === "screen") return 1;
-        return 2;
-      };
-      return priority(a.type) - priority(b.type) || a.index - b.index;
-    });
-
-    // Move all collected source blocks before removing their old columns.
-    const mediaCol = document.createElement("div");
-    mediaCol.className = "vl-game-media-col";
-    topTiles.forEach(function (item) {
-      mediaCol.appendChild(item.tile);
-    });
-    sourceCols.forEach(function (sourceCol) {
-      if (sourceCol.parentElement === layoutRow) sourceCol.remove();
-    });
-    if (topTiles.length) {
+    if (mediaTiles.length) {
       layoutRow.appendChild(mediaCol);
+    } else {
+      layoutRow.classList.add("vl-no-media");
     }
 
-    if (screenTile) {
-      lowerTiles.push({
-        tile: screenTile,
-        type: "screen",
-        index: Number.MAX_SAFE_INTEGER,
-      });
-    }
-    if (lowerTiles.length) {
-      // Place the screenshot directly after the cartridge, ahead of optional
-      // additional scans, even on pages with several asset types.
-      lowerTiles.sort(function (a, b) {
-        const priority = function (type) {
-          if (type === "cartridge") return 0;
-          if (type === "screen") return 1;
-          return 2;
-        };
-        return priority(a.type) - priority(b.type) || a.index - b.index;
-      });
+    if (screenForm) {
+      const screenTile = makeMediaTile(screenForm, "Main Menu", "screen");
       const bottomMedia = document.createElement("div");
       bottomMedia.className = "vl-game-bottom-media";
-      lowerTiles.forEach(function (item) {
-        bottomMedia.appendChild(item.tile);
-      });
+      bottomMedia.appendChild(screenTile);
       layoutRow.appendChild(bottomMedia);
     }
+
+    // 3. Parse detailsTable rows into 3 structured buckets
+    const metaRows = [];
+    const ratingRows = [];
+    const hashRows = [];
+    let filenameNode = null;
+    let formatCell = null;
+    let versionCell = null;
+    let verifiedCell = null;
+    let dlRowEl = null;
+    let playControlEl = null;
+    const noticeNodes = [];
+
+    const tableRows = Array.from(
+      detailsTable.querySelectorAll(":scope > tbody > tr, :scope > tr"),
+    );
+
+    tableRows.forEach(function (row) {
+      const cells = Array.from(row.cells || []);
+      if (!cells.length) return;
+
+      let rowText = String(row.textContent || "")
+        .replace(/[\s\u00a0]+/g, " ")
+        .trim();
+      if (!rowText) {
+        const canvasNode = row.querySelector("canvas[data-v]");
+        if (canvasNode) {
+          rowText = decodeCanvasText(canvasNode)
+            .replace(/[\s\u00a0]+/g, " ")
+            .trim();
+        }
+      }
+
+      if (
+        !row.id &&
+        !row.querySelector("img, input, button, select, form, a, [id]") &&
+        !rowText
+      ) {
+        return;
+      }
+
+      if (row.id === "dl-row" || row.querySelector("#dl-form")) {
+        dlRowEl =
+          row.id === "dl-row"
+            ? row
+            : row.querySelector("#dl-row") || row;
+        return;
+      }
+
+      // Check Play Online row or button
+      const rowBtns = Array.from(
+        row.querySelectorAll('button, input[type="submit"], input[type="button"]'),
+      );
+      const playBtn = rowBtns.find(function (btn) {
+        const lbl = String(
+          btn.tagName === "INPUT" ? btn.value : btn.textContent || "",
+        ).trim();
+        return /^play\s*online$/i.test(lbl);
+      });
+      if (playBtn) {
+        playControlEl = playBtn.closest("form") || playBtn;
+        return;
+      }
+
+      if (row.id === "upload-row") {
+        return;
+      }
+
+      if (
+        row.classList.contains("goodHash") ||
+        row.querySelector("#data-crc, #data-md5, #data-sha1")
+      ) {
+        hashRows.push(row);
+        return;
+      }
+
+      // Check single-cell or colspan rows (Filename or DMCA notice)
+      const isSingleSpan =
+        cells.length === 1 ||
+        (cells.length >= 1 && Number(cells[0].colSpan || 1) >= 2);
+      if (isSingleSpan) {
+        if (
+          /unavailable|removed|dmca|request of|cannot be downloaded/i.test(rowText)
+        ) {
+          noticeNodes.push(cells[0]);
+          return;
+        }
+        if (
+          !filenameNode &&
+          rowText &&
+          !row.querySelector("form, select, button, input, table")
+        ) {
+          filenameNode =
+            cells[0].querySelector("b, i, strong, em") || cells[0];
+          if (cells[0] !== filenameNode && cells[0].id && !filenameNode.id) {
+            filenameNode.id = cells[0].id;
+            cells[0].removeAttribute("id");
+          }
+          return;
+        }
+        return;
+      }
+
+      // Labeled 2+ cell rows
+      let labelIdx = -1;
+      for (let i = 0; i < cells.length - 1; i++) {
+        const t = String(cells[i].textContent || "")
+          .replace(/[\s\u00a0:]+/g, " ")
+          .trim();
+        if (t) {
+          labelIdx = i;
+          break;
+        }
+      }
+
+      if (labelIdx === -1) {
+        return;
+      }
+
+      const rawLabel = String(cells[labelIdx].textContent || "")
+        .replace(/[\s\u00a0:]+/g, " ")
+        .trim();
+      const key = rawLabel.toLowerCase();
+      const valueCells = cells.slice(labelIdx + 1);
+
+      if (/^(graphics|sound|gameplay|overall|rating)$/.test(key)) {
+        ratingRows.push({
+          key: key === "rating" ? "overall" : key,
+          label: key === "rating" ? "Overall" : rawLabel,
+          valueCells: valueCells,
+        });
+        return;
+      }
+      if (key === "format") {
+        formatCell = valueCells[valueCells.length - 1] || valueCells[0];
+        return;
+      }
+      if (key === "version") {
+        versionCell = valueCells[valueCells.length - 1] || valueCells[0];
+        return;
+      }
+      if (key === "verified") {
+        verifiedCell = valueCells[valueCells.length - 1] || valueCells[0];
+        return;
+      }
+      if (/^(crc-?32|md5|sha-?1)$/.test(key)) {
+        hashRows.push(row);
+        return;
+      }
+      if (key === "manual") {
+        const hasRealLink = valueCells.some(function (c) {
+          return Boolean(c.querySelector("a"));
+        });
+        if (!hasRealLink) return;
+      }
+
+      metaRows.push({ key: key, label: rawLabel, valueCells: valueCells });
+    });
+
+    // Clear stray non-card leftovers in detailsCol (e.g., orphan "Manual" label) while keeping scripts/hidden inputs
+    const preservedExtras = Array.from(detailsCol.children).filter(function (ch) {
+      if (ch === detailsTable) return false;
+      if (/^(SCRIPT|STYLE|DIALOG)$/.test(ch.tagName)) return true;
+      if (ch.tagName === "INPUT" && ch.type === "hidden") return true;
+      return false;
+    });
+    detailsCol.textContent = "";
+    preservedExtras.forEach(function (el) {
+      detailsCol.appendChild(el);
+    });
+
+    // 4. Build Card 1: Header & Metadata
+    const cardHeader = document.createElement("section");
+    cardHeader.className = "vl-game-card vl-card-header";
+
+    if (platformEl || titleEl) {
+      const heroHeader = document.createElement("div");
+      heroHeader.className = "vl-game-hero-header";
+      if (platformEl) {
+        platformEl.className = "vl-platform-badge";
+        heroHeader.appendChild(platformEl);
+      }
+      if (titleEl) {
+        titleEl.classList.add("vl-game-title");
+        const titleCanvas = titleEl.querySelector("canvas[data-v]");
+        if (titleCanvas && !String(titleEl.textContent || "").trim()) {
+          const decodedTitle = decodeCanvasText(titleCanvas);
+          if (decodedTitle) {
+            titleCanvas.style.display = "none";
+            titleCanvas.setAttribute("aria-hidden", "true");
+            const titleText = document.createElement("span");
+            titleText.className = "vl-game-title-text";
+            titleText.textContent = decodedTitle;
+            titleEl.appendChild(titleText);
+          }
+        }
+        heroHeader.appendChild(titleEl);
+      }
+      cardHeader.appendChild(heroHeader);
+    }
+
+    if (metaRows.length) {
+      const metaOrder = [
+        "year",
+        "players",
+        "publisher",
+        "developer",
+        "region",
+        "languages",
+        "genre",
+        "serial #",
+        "serial",
+      ];
+      metaRows.sort(function (a, b) {
+        const ia = metaOrder.indexOf(a.key);
+        const ib = metaOrder.indexOf(b.key);
+        return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+      });
+
+      const metaGrid = document.createElement("div");
+      metaGrid.className = "vl-meta-grid";
+
+      metaRows.forEach(function (m) {
+        const item = document.createElement("div");
+        item.className = "vl-meta-item";
+        if (m.key === "serial #" || m.key === "serial") {
+          item.classList.add("vl-meta-full");
+        }
+
+        const lbl = document.createElement("div");
+        lbl.className = "vl-meta-label";
+        lbl.textContent = m.label;
+        item.appendChild(lbl);
+
+        const val = document.createElement("div");
+        val.className = "vl-meta-value";
+
+        if (m.key === "region") {
+          const flags = [];
+          m.valueCells.forEach(function (vc) {
+            vc.querySelectorAll("img.flag").forEach(function (img) {
+              flags.push(img);
+            });
+          });
+          if (flags.length) {
+            const regionList = document.createElement("div");
+            regionList.className = "vl-region-list";
+            flags.forEach(function (flagImg) {
+              const label = getFlagLabel(flagImg);
+              const pill = document.createElement("span");
+              pill.className = "vl-region-pill";
+              pill.title = label;
+              pill.appendChild(flagImg);
+              const nameSpan = document.createElement("span");
+              nameSpan.textContent = label;
+              pill.appendChild(nameSpan);
+              regionList.appendChild(pill);
+            });
+            val.appendChild(regionList);
+          } else {
+            m.valueCells.forEach(function (vc) {
+              while (vc.firstChild) val.appendChild(vc.firstChild);
+            });
+          }
+        } else if (m.key === "serial #" || m.key === "serial") {
+          m.valueCells.forEach(function (vc) {
+            while (vc.firstChild) val.appendChild(vc.firstChild);
+          });
+          const serialsEl =
+            val.querySelector("#serials") ||
+            (function () {
+              const s = document.createElement("span");
+              s.id = "serials";
+              while (val.firstChild) s.appendChild(val.firstChild);
+              val.appendChild(s);
+              return s;
+            })();
+          enhanceSerialsElement(serialsEl);
+        } else {
+          m.valueCells.forEach(function (vc) {
+            while (vc.firstChild) val.appendChild(vc.firstChild);
+          });
+        }
+
+        item.appendChild(val);
+        metaGrid.appendChild(item);
+      });
+
+      cardHeader.appendChild(metaGrid);
+    }
+
+    detailsCol.appendChild(cardHeader);
+
+    // 5. Build Card 2: Community Ratings
+    if (ratingRows.length) {
+      const cardRatings = document.createElement("section");
+      cardRatings.className = "vl-game-card vl-card-ratings";
+
+      let rateLinkEl = null;
+      const parsedStats = [];
+
+      const ratingOrder = ["graphics", "sound", "gameplay", "overall"];
+      ratingRows.sort(function (a, b) {
+        return ratingOrder.indexOf(a.key) - ratingOrder.indexOf(b.key);
+      });
+
+      ratingRows.forEach(function (r) {
+        let combinedText = "";
+        r.valueCells.forEach(function (vc) {
+          const anchors = Array.from(vc.querySelectorAll("a"));
+          anchors.forEach(function (a) {
+            const aText = String(a.textContent || "").trim();
+            const aHref = String(a.getAttribute("href") || "").toLowerCase();
+            if (/rate/i.test(aText) || aHref.includes("rate")) {
+              rateLinkEl = a;
+              a.remove();
+            }
+          });
+          combinedText += " " + String(vc.textContent || "");
+        });
+        combinedText = combinedText.replace(/[\s\u00a0]+/g, " ").trim();
+
+        const isZeroVotes = /\b0\s*votes?\b/i.test(combinedText);
+        const votesMatch = /\(\s*\d+\s*votes?\s*\)/i.exec(combinedText);
+        const scoreMatch =
+          !isZeroVotes &&
+          /^(\d{1,2}(?:\.\d{1,2})?)(?:\s|$|\()/.exec(combinedText);
+        let scoreNum = scoreMatch ? parseFloat(scoreMatch[1]) : NaN;
+        if (!Number.isFinite(scoreNum) || scoreNum <= 0 || scoreNum > 10) {
+          scoreNum = NaN;
+        }
+
+        parsedStats.push({
+          key: r.key,
+          label: r.label,
+          scoreText: Number.isFinite(scoreNum) ? scoreMatch[1] : null,
+          votesText: votesMatch ? votesMatch[0].replace(/\s+/g, " ") : "",
+        });
+      });
+
+      const subheader = document.createElement("div");
+      subheader.className = "vl-card-subheader";
+
+      const eyebrow = document.createElement("span");
+      eyebrow.className = "vl-card-eyebrow";
+      eyebrow.textContent = "Community Ratings";
+      subheader.appendChild(eyebrow);
+
+      if (rateLinkEl) {
+        rateLinkEl.className = "vl-rate-pill";
+        const labelTxt = String(rateLinkEl.textContent || "").trim() || "Rate it!";
+        rateLinkEl.textContent = "";
+        rateLinkEl.appendChild(createStarIcon());
+        const txtSpan = document.createElement("span");
+        txtSpan.textContent = labelTxt;
+        rateLinkEl.appendChild(txtSpan);
+        subheader.appendChild(rateLinkEl);
+      }
+
+      cardRatings.appendChild(subheader);
+
+      const ratingsBar = document.createElement("div");
+      ratingsBar.className = "vl-ratings-bar";
+      if (parsedStats.length === 1) {
+        ratingsBar.classList.add("vl-ratings-single");
+      }
+
+      parsedStats.forEach(function (st) {
+        const statCard = document.createElement("div");
+        statCard.className = "vl-rating-stat";
+        if (st.key === "overall") {
+          statCard.classList.add("vl-rating-overall");
+        }
+
+        const lbl = document.createElement("span");
+        lbl.className = "vl-rating-stat-label";
+        lbl.textContent = st.label;
+        statCard.appendChild(lbl);
+
+        if (st.scoreText) {
+          statCard.appendChild(createScoreBadge(st.scoreText));
+        } else {
+          const unrated = document.createElement("span");
+          unrated.className = "vl-score-unrated";
+          unrated.textContent = "\u2014";
+          statCard.appendChild(unrated);
+        }
+
+        if (st.key === "overall" && st.votesText) {
+          const votes = document.createElement("span");
+          votes.className = "vl-rating-votes";
+          votes.textContent = st.votesText;
+          statCard.appendChild(votes);
+        }
+
+        ratingsBar.appendChild(statCard);
+      });
+
+      cardRatings.appendChild(ratingsBar);
+      detailsCol.appendChild(cardRatings);
+    }
+
+    // 6. Build Card 3: Download & File Info
+    const cardDownload = document.createElement("section");
+    cardDownload.className = "vl-game-card vl-card-download";
+
+    const dlSubheader = document.createElement("div");
+    dlSubheader.className = "vl-card-subheader";
+    const dlEyebrow = document.createElement("span");
+    dlEyebrow.className = "vl-card-eyebrow";
+    dlEyebrow.textContent = "Download & File Info";
+    dlSubheader.appendChild(dlEyebrow);
+    cardDownload.appendChild(dlSubheader);
+
+    // Format / Version / Verified refs
+    const formatSelect = formatCell ? formatCell.querySelector("select") : null;
+    const versionSelect = versionCell ? versionCell.querySelector("select") : null;
+
+    // Filename box + dynamic Format extension sync
+    if (filenameNode) {
+      const fnBox = document.createElement("div");
+      fnBox.className = "vl-filename-box";
+      const fnCanvas =
+        filenameNode.matches && filenameNode.matches("canvas[data-v]")
+          ? filenameNode
+          : filenameNode.querySelector("canvas[data-v]");
+      let filenameTextEl = filenameNode;
+
+      if (fnCanvas) {
+        // Vimm renders the filename into a canvas to deter scrapers. Decode it
+        // into readable monospace text while keeping the hidden canvas as the
+        // live data source that the site updates on format/version changes.
+        fnCanvas.style.display = "none";
+        fnCanvas.setAttribute("aria-hidden", "true");
+        filenameTextEl = document.createElement("span");
+        filenameTextEl.className = "vl-filename-text";
+        filenameTextEl.textContent = decodeCanvasText(fnCanvas) || "filename";
+        fnBox.appendChild(filenameNode);
+        fnBox.appendChild(filenameTextEl);
+      } else {
+        fnBox.appendChild(filenameNode);
+      }
+      cardDownload.appendChild(fnBox);
+
+      if (formatSelect || fnCanvas) {
+        let isSyncingFn = false;
+        let baseNameWithoutExt = "";
+
+        function extractExtFromOption(selectEl) {
+          if (!selectEl || selectEl.selectedIndex < 0) return "";
+          const opt = selectEl.options[selectEl.selectedIndex];
+          const txt = String((opt && opt.textContent) || selectEl.value || "").trim();
+          const dotMatch = /(\.[a-z0-9]{2,5}(?:\.[a-z0-9]{2,5})?)/i.exec(txt);
+          if (dotMatch) return dotMatch[1];
+          if (/^[a-z0-9]{2,5}$/i.test(txt)) return "." + txt.toLowerCase();
+          return "";
+        }
+
+        function captureBaseName(raw) {
+          const trimmed = String(raw || "").trim();
+          const stripped = trimmed.replace(
+            /\.(?:nkit\.iso|dec\.iso|nkit\.gcz|iso|wua|wux|wud|rvz|wbfs|gcz|gcm|cso|chd|bin|cue|7z|zip|rar|nes|sfc|smc|z64|n64|v64|gba|gb|gbc|nds|dsi|3ds|cia|nsp|xci|wad|dol|img|mdf|cdi|gdi|xiso|pkg|rap)$/i,
+            "",
+          );
+          if (stripped !== trimmed) {
+            baseNameWithoutExt = stripped;
+            return true;
+          }
+          return false;
+        }
+
+        function readFilenameText() {
+          return String(filenameTextEl.textContent || "").trim();
+        }
+
+        function applyCanvasFilename() {
+          if (!fnCanvas) return;
+          const decoded = decodeCanvasText(fnCanvas);
+          if (!decoded) return;
+          // Keep the site's newest base title; re-apply the active format ext.
+          baseNameWithoutExt = "";
+          captureBaseName(decoded);
+          const currentText = readFilenameText();
+          if (currentText !== decoded) {
+            isSyncingFn = true;
+            filenameTextEl.textContent = decoded;
+            isSyncingFn = false;
+          }
+        }
+
+        function syncFilenameWithFormat() {
+          if (isSyncingFn || !formatSelect) return;
+          const activeExt = extractExtFromOption(formatSelect);
+          if (!activeExt) return;
+          const currentText = readFilenameText();
+          if (!baseNameWithoutExt) {
+            captureBaseName(currentText);
+          }
+          if (!baseNameWithoutExt) return;
+          const base = baseNameWithoutExt || currentText;
+          const target = base + activeExt;
+          if (currentText !== target) {
+            isSyncingFn = true;
+            filenameTextEl.textContent = target;
+            isSyncingFn = false;
+          }
+        }
+
+        if (fnCanvas) {
+          applyCanvasFilename();
+        }
+        if (formatSelect) {
+          captureBaseName(readFilenameText());
+          syncFilenameWithFormat();
+        }
+
+        if (formatSelect) {
+          formatSelect.addEventListener("change", function () {
+            setTimeout(syncFilenameWithFormat, 0);
+          });
+        }
+        if (versionSelect) {
+          versionSelect.addEventListener("change", function () {
+            setTimeout(function () {
+              baseNameWithoutExt = "";
+              captureBaseName(readFilenameText());
+              syncFilenameWithFormat();
+            }, 0);
+          });
+        }
+        const fnObs = new MutationObserver(function () {
+          if (isSyncingFn) return;
+          if (fnCanvas) {
+            applyCanvasFilename();
+          } else {
+            baseNameWithoutExt = "";
+            captureBaseName(readFilenameText());
+          }
+          syncFilenameWithFormat();
+        });
+        fnObs.observe(filenameNode, {
+          childList: true,
+          characterData: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ["data-v"],
+        });
+      }
+    }
+
+    // Options grid (Format + Key, Version, Verified)
+    if (formatCell || versionCell || verifiedCell) {
+      const optsGrid = document.createElement("div");
+      optsGrid.className = "vl-dl-options-grid";
+
+      if (formatCell) {
+        const field = document.createElement("div");
+        field.className = "vl-dl-field";
+        const lbl = document.createElement("span");
+        lbl.className = "vl-dl-field-label";
+        lbl.textContent = "Format";
+        field.appendChild(lbl);
+
+        const ctrl = document.createElement("div");
+        ctrl.className = "vl-format-control";
+
+        // Style any "key" link inside formatCell
+        const keyLink = Array.from(formatCell.querySelectorAll("a")).find(
+          function (a) {
+            const t = String(a.textContent || "").trim();
+            const h = String(a.getAttribute("href") || "").toLowerCase();
+            return /^keys?$/i.test(t) || h.includes("key");
+          },
+        );
+        if (keyLink) {
+          keyLink.classList.add("vl-btn-key");
+          const rawKeyText = String(keyLink.textContent || "").trim();
+          const finalKeyText = /^key$/i.test(rawKeyText)
+            ? "Download Key"
+            : rawKeyText;
+          keyLink.textContent = "";
+          keyLink.appendChild(createKeyIcon());
+          const span = document.createElement("span");
+          span.textContent = finalKeyText;
+          keyLink.appendChild(span);
+          if (!keyLink.title) {
+            keyLink.title = "Download decryption key required for encrypted formats";
+          }
+        }
+
+        while (formatCell.firstChild) {
+          const node = formatCell.firstChild;
+          if (
+            node.nodeType === Node.TEXT_NODE &&
+            !String(node.textContent || "").trim()
+          ) {
+            node.remove();
+            continue;
+          }
+          ctrl.appendChild(node);
+        }
+        field.appendChild(ctrl);
+        optsGrid.appendChild(field);
+      }
+
+      if (versionCell) {
+        const field = document.createElement("div");
+        field.className = "vl-dl-field";
+        const lbl = document.createElement("span");
+        lbl.className = "vl-dl-field-label";
+        lbl.textContent = "Version";
+        field.appendChild(lbl);
+
+        const val = document.createElement("div");
+        val.className = "vl-dl-field-value";
+        while (versionCell.firstChild) {
+          val.appendChild(versionCell.firstChild);
+        }
+        field.appendChild(val);
+        optsGrid.appendChild(field);
+      }
+
+      if (verifiedCell) {
+        const field = document.createElement("div");
+        field.className = "vl-dl-field";
+        const lbl = document.createElement("span");
+        lbl.className = "vl-dl-field-label";
+        lbl.textContent = "Verified";
+        field.appendChild(lbl);
+
+        const val = document.createElement("div");
+        val.className = "vl-dl-field-value";
+        while (verifiedCell.firstChild) {
+          val.appendChild(verifiedCell.firstChild);
+        }
+        field.appendChild(val);
+        optsGrid.appendChild(field);
+      }
+
+      cardDownload.appendChild(optsGrid);
+    }
+
+    // Verification hashes box (CRC-32, MD5, SHA-1)
+    if (hashRows.length) {
+      const hashesBox = document.createElement("div");
+      hashesBox.className = "vl-hashes-box";
+      const hashTable = document.createElement("table");
+      hashTable.className = "vl-hash-table";
+      const hashTbody = document.createElement("tbody");
+
+      hashRows.forEach(function (row) {
+        if (AUTO_EXPAND_HASHES && row.classList.contains("goodHash")) {
+          row.style.removeProperty("display");
+          if (window.getComputedStyle(row).display === "none") {
+            row.style.display = "table-row";
+          }
+        }
+        hashTbody.appendChild(row);
+      });
+
+      hashTable.appendChild(hashTbody);
+      hashesBox.appendChild(hashTable);
+      cardDownload.appendChild(hashesBox);
+    }
+
+    // Action CTA area (Download button with integrated size & icon, Play Online, Notices)
+    const ctaArea = document.createElement("div");
+    ctaArea.className = "vl-dl-cta-area";
+
+    if (dlRowEl) {
+      const dlForm = dlRowEl.querySelector("#dl-form") || dlRowEl.querySelector("form");
+      let sizeCell = null;
+      Array.from(dlRowEl.cells || []).forEach(function (cell) {
+        if (cell.contains(dlForm)) return;
+        const txt = String(cell.textContent || "").trim();
+        if (
+          /^[\d.,]+\s*(?:bytes?|kb|mb|gb|tb)$/i.test(txt) ||
+          cell.id === "dl-size"
+        ) {
+          sizeCell = cell;
+        }
+      });
+
+      if (dlForm) {
+        const dlBtn = dlForm.querySelector('button, input[type="submit"]');
+        if (dlBtn) {
+          dlBtn.classList.add("vl-btn-download", "vl-btn-download-primary");
+          if (dlBtn.tagName === "BUTTON") {
+            const baseLabel =
+              String(dlBtn.textContent || "").trim() || "Download";
+            const sizeSpan = document.createElement("span");
+            sizeSpan.className = "vl-dl-btn-size";
+            const sepSpan = document.createElement("span");
+            sepSpan.className = "vl-dl-btn-sep";
+            sepSpan.textContent = "\u2022";
+
+            function syncButtonSize() {
+              const sTxt = sizeCell
+                ? String(sizeCell.textContent || "").replace(/\s+/g, " ").trim()
+                : "";
+              if (sTxt) {
+                sepSpan.style.display = "";
+                sizeSpan.style.display = "";
+                sizeSpan.textContent = sTxt;
+              } else {
+                sepSpan.style.display = "none";
+                sizeSpan.style.display = "none";
+              }
+            }
+
+            dlBtn.textContent = "";
+            dlBtn.appendChild(createDownloadIcon());
+            const labelSpan = document.createElement("span");
+            labelSpan.textContent = baseLabel;
+            dlBtn.appendChild(labelSpan);
+            dlBtn.appendChild(sepSpan);
+            dlBtn.appendChild(sizeSpan);
+            syncButtonSize();
+
+            if (sizeCell) {
+              sizeCell.classList.add("vl-sr-hidden");
+              ctaArea.appendChild(sizeCell);
+              const sizeObs = new MutationObserver(syncButtonSize);
+              sizeObs.observe(sizeCell, {
+                childList: true,
+                characterData: true,
+                subtree: true,
+              });
+            }
+          }
+        }
+        ctaArea.appendChild(dlForm);
+      }
+    }
+
+    if (playControlEl) {
+      const playBtn =
+        playControlEl.tagName === "FORM"
+          ? playControlEl.querySelector('button, input[type="submit"], input[type="button"]')
+          : playControlEl;
+      if (playBtn) {
+        playBtn.classList.add("vl-btn-play", "vl-btn-play-secondary");
+        if (playBtn.tagName === "BUTTON") {
+          const txt = String(playBtn.textContent || "").trim() || "Play Online";
+          playBtn.textContent = "";
+          playBtn.appendChild(createPlayIcon());
+          const span = document.createElement("span");
+          span.textContent = txt;
+          playBtn.appendChild(span);
+        }
+      }
+      ctaArea.appendChild(playControlEl);
+    }
+
+    noticeNodes.forEach(function (n) {
+      const notice = document.createElement("div");
+      notice.className = "vl-dl-notice";
+      while (n.firstChild) {
+        notice.appendChild(n.firstChild);
+      }
+      ctaArea.appendChild(notice);
+    });
+
+    if (ctaArea.children.length) {
+      cardDownload.appendChild(ctaArea);
+    }
+
+    detailsCol.appendChild(cardDownload);
+    detailsTable.remove();
   }
 
   function isBlankSpacer(el) {
@@ -3364,8 +5010,25 @@ img.flag {
     const btn = document.createElement("button");
     btn.type = "button";
     btn.className = "vc-copy-btn";
-    btn.textContent = "Copy";
     btn.title = "Copy full hash";
+
+    function setIdle() {
+      btn.textContent = "";
+      btn.appendChild(createClipboardIcon());
+      const span = document.createElement("span");
+      span.textContent = "Copy";
+      btn.appendChild(span);
+    }
+
+    function setCopied() {
+      btn.textContent = "";
+      btn.appendChild(createCheckIcon());
+      const span = document.createElement("span");
+      span.textContent = "Copied!";
+      btn.appendChild(span);
+    }
+
+    setIdle();
 
     btn.addEventListener("click", function () {
       const value = String(
@@ -3377,11 +5040,11 @@ img.flag {
 
       copyTextToClipboard(value)
         .then(function () {
-          btn.textContent = "Copied!";
           btn.classList.add("vc-copied");
+          setCopied();
           setTimeout(function () {
-            btn.textContent = "Copy";
             btn.classList.remove("vc-copied");
+            setIdle();
           }, 1200);
         })
         .catch(function (error) {
@@ -3488,7 +5151,7 @@ img.flag {
         return (
           t.getAttribute("border") !== "1" &&
           !t.closest(
-            ".vl-table-card, #reviewDiv, .vl-vault-home-grid, .vl-panel-grid, .vl-regrid",
+            ".vl-table-card, .vl-game-card, #reviewDiv, .vl-vault-home-grid, .vl-panel-grid, .vl-regrid",
           )
         );
       });
@@ -3621,11 +5284,10 @@ img.flag {
     if (AUTO_EXPAND_HASHES) {
       document.querySelectorAll("tr.goodHash").forEach(function (row) {
         row.style.removeProperty("display");
+        if (window.getComputedStyle(row).display === "none") {
+          row.style.display = "table-row";
+        }
       });
-      const toggle = document.querySelector('[onclick*="toggleHashData"]');
-      if (toggle) {
-        toggle.textContent = "⏶";
-      }
     }
 
     for (const id of hashIds) {
@@ -3646,6 +5308,7 @@ img.flag {
         id === "data-crc"
           ? td.querySelector('[onclick*="toggleHashData"]')
           : null;
+      const toggleProxy = toggleEl ? createHashToggleProxy(toggleEl) : null;
 
       const wrap = document.createElement("div");
       wrap.className = "vc-hash-wrap";
@@ -3655,6 +5318,9 @@ img.flag {
       actions.appendChild(createCopyButton(hashSpan));
       if (toggleEl) {
         actions.appendChild(toggleEl);
+      }
+      if (toggleProxy) {
+        actions.appendChild(toggleProxy);
       }
 
       wrap.appendChild(hashSpan);
